@@ -9,10 +9,10 @@ package hu.bme.mit.semantifyr.oxsts.lang.ide;
 import com.google.inject.Guice;
 import com.google.inject.Injector;
 import hu.bme.mit.semantifyr.oxsts.lang.OxstsStandaloneSetup;
+import hu.bme.mit.semantifyr.oxsts.lang.ide.client.OxstsLanguageClient;
 import hu.bme.mit.semantifyr.oxsts.lang.ide.server.OxstsServerModule;
-import hu.bme.mit.semantifyr.semantics.SemantifyrRuntimeModule;
+import hu.bme.mit.semantifyr.semantics.OxstsSemanticsModule;
 import org.eclipse.lsp4j.jsonrpc.Launcher;
-import org.eclipse.lsp4j.services.LanguageClient;
 import org.eclipse.xtext.ide.server.LanguageServerImpl;
 import org.eclipse.xtext.util.Modules2;
 
@@ -27,7 +27,7 @@ public class OxstsIdeSetup extends OxstsStandaloneSetup {
 
 	@Override
 	public Injector createInjector() {
-		return Guice.createInjector(Modules2.mixin(new OxstsServerModule(), new SemantifyrRuntimeModule(), new OxstsIdeModule()));
+		return Guice.createInjector(Modules2.mixin(new OxstsServerModule(), new OxstsSemanticsModule(), new OxstsIdeModule()));
 	}
 
     public static void main(String[] args) throws InterruptedException, ExecutionException, IOException {
@@ -46,7 +46,7 @@ public class OxstsIdeSetup extends OxstsStandaloneSetup {
         Injector injector = new OxstsIdeSetup().createInjectorAndDoEMFRegistration();
         var languageServer = injector.getInstance(LanguageServerImpl.class);
 
-        var launcher = Launcher.createLauncher(languageServer, LanguageClient.class, System.in, System.out);
+        var launcher = Launcher.createLauncher(languageServer, OxstsLanguageClient.class, System.in, System.out);
         languageServer.connect(launcher.getRemoteProxy());
         launcher.startListening().get();
     }
@@ -63,7 +63,7 @@ public class OxstsIdeSetup extends OxstsStandaloneSetup {
                 var in = clientSocket.getInputStream();
                 var out = clientSocket.getOutputStream();
 
-                var launcher = Launcher.createLauncher(languageServer, LanguageClient.class, in, out);
+                var launcher = Launcher.createLauncher(languageServer, OxstsLanguageClient.class, in, out);
                 languageServer.connect(launcher.getRemoteProxy());
                 launcher.startListening().get();
             }

@@ -1,0 +1,489 @@
+package Crossroads
+
+import semantifyr::verification
+import semantifyr::gamma::expressions
+import semantifyr::gamma::variables
+import semantifyr::gamma::statecharts
+import semantifyr::gamma::components
+import semantifyr::gamma::triggers
+import semantifyr::gamma::actions
+import semantifyr::gamma::events
+import semantifyr::gamma::ports
+import semantifyr::gamma::verification
+
+class CentralControl : Interface {
+    @Shared
+    contains police: Event subsets outputEvents
+    @Shared
+    contains toggle: Event subsets outputEvents
+}
+class LightControl : Interface {
+    @Shared
+    contains red: Event subsets outputEvents
+    @Shared
+    contains yellow: Event subsets outputEvents
+    @Shared
+    contains green: Event subsets outputEvents
+    @Shared
+    contains none: Event subsets outputEvents
+}
+class CentralController : Statechart {
+    contains control: RequiredPort subsets ports {
+        redefine contains interface: CentralControl
+    }
+    contains controlA: ProvidedPort subsets ports {
+        redefine contains interface: CentralControl
+    }
+    contains controlB: ProvidedPort subsets ports {
+        redefine contains interface: CentralControl
+    }
+    contains toggleTimeout: Timeout subsets timeouts
+    contains Main: Region subsets regions {
+        contains Operating: State subsets states {
+            contains OperatingRegion: Region subsets regions {
+                contains BothYellow: State subsets states {
+                    contains action1: SetTimeoutAction subsets entryActions {
+                        redefine refers timeout: Timeout = toggleTimeout
+                        redefine contains expression: LiteralIntegerExpression {
+                            redefine refers value: int = 1
+                        }
+                    }
+                }
+                contains BothRed: State subsets states {
+                    contains action2: SetTimeoutAction subsets entryActions {
+                        redefine refers timeout: Timeout = toggleTimeout
+                        redefine contains expression: LiteralIntegerExpression {
+                            redefine refers value: int = 2
+                        }
+                    }
+                }
+                contains TrafficOnA: State subsets states {
+                    contains action3: SetTimeoutAction subsets entryActions {
+                        redefine refers timeout: Timeout = toggleTimeout
+                        redefine contains expression: LiteralIntegerExpression {
+                            redefine refers value: int = 2
+                        }
+                    }
+                }
+                contains StoppingA: State subsets states {
+                    contains action4: SetTimeoutAction subsets entryActions {
+                        redefine refers timeout: Timeout = toggleTimeout
+                        redefine contains expression: LiteralIntegerExpression {
+                            redefine refers value: int = 1
+                        }
+                    }
+                }
+                contains TrafficOnB: State subsets states {
+                    contains action5: SetTimeoutAction subsets entryActions {
+                        redefine refers timeout: Timeout = toggleTimeout
+                        redefine contains expression: LiteralIntegerExpression {
+                            redefine refers value: int = 2
+                        }
+                    }
+                }
+                contains StoppingB: State subsets states {
+                    contains action6: SetTimeoutAction subsets entryActions {
+                        redefine refers timeout: Timeout = toggleTimeout
+                        redefine contains expression: LiteralIntegerExpression {
+                            redefine refers value: int = 1
+                        }
+                    }
+                }
+                contains transition1: EntryTransition subsets entryTransitions {
+                    redefine refers to: State = BothYellow
+                }
+                contains transition2: Transition subsets transitions {
+                    redefine refers from: State = BothYellow
+                    redefine refers to: State = BothRed
+                    redefine contains trigger: TimeoutTrigger {
+                        redefine refers timeout: Timeout = toggleTimeout
+                    }
+                    contains action7: RaiseEventAction subsets actions {
+                        redefine refers port: Port = controlA
+                        redefine refers event: Event = controlA.interface.toggle
+                    }
+                    contains action8: RaiseEventAction subsets actions {
+                        redefine refers port: Port = controlB
+                        redefine refers event: Event = controlB.interface.toggle
+                    }
+                }
+                contains transition3: Transition subsets transitions {
+                    redefine refers from: State = BothRed
+                    redefine refers to: State = TrafficOnA
+                    redefine contains trigger: TimeoutTrigger {
+                        redefine refers timeout: Timeout = toggleTimeout
+                    }
+                    contains action9: RaiseEventAction subsets actions {
+                        redefine refers port: Port = controlA
+                        redefine refers event: Event = controlA.interface.toggle
+                    }
+                }
+                contains transition4: Transition subsets transitions {
+                    redefine refers from: State = TrafficOnA
+                    redefine refers to: State = StoppingA
+                    redefine contains trigger: TimeoutTrigger {
+                        redefine refers timeout: Timeout = toggleTimeout
+                    }
+                    contains action10: RaiseEventAction subsets actions {
+                        redefine refers port: Port = controlA
+                        redefine refers event: Event = controlA.interface.toggle
+                    }
+                }
+                contains transition5: Transition subsets transitions {
+                    redefine refers from: State = StoppingA
+                    redefine refers to: State = TrafficOnB
+                    redefine contains trigger: TimeoutTrigger {
+                        redefine refers timeout: Timeout = toggleTimeout
+                    }
+                    contains action11: RaiseEventAction subsets actions {
+                        redefine refers port: Port = controlA
+                        redefine refers event: Event = controlA.interface.toggle
+                    }
+                    contains action12: RaiseEventAction subsets actions {
+                        redefine refers port: Port = controlB
+                        redefine refers event: Event = controlB.interface.toggle
+                    }
+                }
+                contains transition6: Transition subsets transitions {
+                    redefine refers from: State = TrafficOnB
+                    redefine refers to: State = StoppingB
+                    redefine contains trigger: TimeoutTrigger {
+                        redefine refers timeout: Timeout = toggleTimeout
+                    }
+                    contains action13: RaiseEventAction subsets actions {
+                        redefine refers port: Port = controlB
+                        redefine refers event: Event = controlB.interface.toggle
+                    }
+                }
+                contains transition7: Transition subsets transitions {
+                    redefine refers from: State = StoppingB
+                    redefine refers to: State = TrafficOnA
+                    redefine contains trigger: TimeoutTrigger {
+                        redefine refers timeout: Timeout = toggleTimeout
+                    }
+                    contains action14: RaiseEventAction subsets actions {
+                        redefine refers port: Port = controlA
+                        redefine refers event: Event = controlA.interface.toggle
+                    }
+                    contains action15: RaiseEventAction subsets actions {
+                        redefine refers port: Port = controlB
+                        redefine refers event: Event = controlB.interface.toggle
+                    }
+                }
+            }
+        }
+        contains Interrupted: State subsets states {
+            contains action16: RaiseEventAction subsets entryActions {
+                redefine refers port: Port = controlA
+                redefine refers event: Event = controlA.interface.police
+            }
+            contains action17: RaiseEventAction subsets entryActions {
+                redefine refers port: Port = controlB
+                redefine refers event: Event = controlB.interface.police
+            }
+            contains action18: RaiseEventAction subsets entryActions {
+                redefine refers port: Port = controlA
+                redefine refers event: Event = controlA.interface.police
+            }
+            contains action19: RaiseEventAction subsets entryActions {
+                redefine refers port: Port = controlB
+                redefine refers event: Event = controlB.interface.police
+            }
+        }
+        contains transition8: EntryTransition subsets entryTransitions {
+            redefine refers to: State = Operating
+        }
+        contains transition9: Transition subsets transitions {
+            redefine refers from: State = Operating
+            redefine refers to: State = Interrupted
+            redefine contains trigger: EventTrigger {
+                redefine refers port: Port = control
+                redefine refers event: Event = control.interface.police
+            }
+        }
+        contains transition10: Transition subsets transitions {
+            redefine refers from: State = Interrupted
+            redefine refers to: State = Operating
+            redefine contains trigger: EventTrigger {
+                redefine refers port: Port = control
+                redefine refers event: Event = control.interface.police
+            }
+        }
+    }
+}
+class TrafficLightController : Statechart {
+    contains control: RequiredPort subsets ports {
+        redefine contains interface: CentralControl
+    }
+    contains lightControl: ProvidedPort subsets ports {
+        redefine contains interface: LightControl
+    }
+    contains blinkingTimeout: Timeout subsets timeouts
+    contains Main: Region subsets regions {
+        contains Normal: State subsets states {
+            contains NormalRegion: Region subsets regions {
+                contains Yellow: State subsets states {
+                    contains action20: RaiseEventAction subsets entryActions {
+                        redefine refers port: Port = lightControl
+                        redefine refers event: Event = lightControl.interface.yellow
+                    }
+                }
+                contains Red: State subsets states {
+                    contains action21: RaiseEventAction subsets entryActions {
+                        redefine refers port: Port = lightControl
+                        redefine refers event: Event = lightControl.interface.red
+                    }
+                }
+                contains Green: State subsets states {
+                    contains action22: RaiseEventAction subsets entryActions {
+                        redefine refers port: Port = lightControl
+                        redefine refers event: Event = lightControl.interface.green
+                    }
+                }
+                contains transition11: EntryTransition subsets entryTransitions {
+                    redefine refers to: State = Yellow
+                }
+                contains transition12: Transition subsets transitions {
+                    redefine refers from: State = Yellow
+                    redefine refers to: State = Red
+                    redefine contains trigger: EventTrigger {
+                        redefine refers port: Port = control
+                        redefine refers event: Event = control.interface.toggle
+                    }
+                }
+                contains transition13: Transition subsets transitions {
+                    redefine refers from: State = Red
+                    redefine refers to: State = Green
+                    redefine contains trigger: EventTrigger {
+                        redefine refers port: Port = control
+                        redefine refers event: Event = control.interface.toggle
+                    }
+                }
+                contains transition14: Transition subsets transitions {
+                    redefine refers from: State = Green
+                    redefine refers to: State = Yellow
+                    redefine contains trigger: EventTrigger {
+                        redefine refers port: Port = control
+                        redefine refers event: Event = control.interface.toggle
+                    }
+                }
+            }
+        }
+        contains Interrupted: State subsets states {
+            contains InterruptedRegion: Region subsets regions {
+                contains Yellow: State subsets states {
+                    contains action23: SetTimeoutAction subsets entryActions {
+                        redefine refers timeout: Timeout = blinkingTimeout
+                        redefine contains expression: LiteralIntegerExpression {
+                            redefine refers value: int = 1
+                        }
+                    }
+                    contains action24: RaiseEventAction subsets entryActions {
+                        redefine refers port: Port = lightControl
+                        redefine refers event: Event = lightControl.interface.yellow
+                    }
+                }
+                contains Black: State subsets states {
+                    contains action25: SetTimeoutAction subsets entryActions {
+                        redefine refers timeout: Timeout = blinkingTimeout
+                        redefine contains expression: LiteralIntegerExpression {
+                            redefine refers value: int = 1
+                        }
+                    }
+                    contains action26: RaiseEventAction subsets entryActions {
+                        redefine refers port: Port = lightControl
+                        redefine refers event: Event = lightControl.interface.none
+                    }
+                }
+                contains transition15: EntryTransition subsets entryTransitions {
+                    redefine refers to: State = Yellow
+                }
+                contains transition16: Transition subsets transitions {
+                    redefine refers from: State = Black
+                    redefine refers to: State = Yellow
+                    redefine contains trigger: TimeoutTrigger {
+                        redefine refers timeout: Timeout = blinkingTimeout
+                    }
+                }
+                contains transition17: Transition subsets transitions {
+                    redefine refers from: State = Yellow
+                    redefine refers to: State = Black
+                    redefine contains trigger: TimeoutTrigger {
+                        redefine refers timeout: Timeout = blinkingTimeout
+                    }
+                }
+            }
+        }
+        contains transition18: EntryTransition subsets entryTransitions {
+            redefine refers to: State = Normal
+        }
+        contains transition19: Transition subsets transitions {
+            redefine refers from: State = Normal
+            redefine refers to: State = Interrupted
+            redefine contains trigger: EventTrigger {
+                redefine refers port: Port = control
+                redefine refers event: Event = control.interface.police
+            }
+        }
+        contains transition20: Transition subsets transitions {
+            redefine refers from: State = Interrupted
+            redefine refers to: State = Normal
+            redefine contains trigger: EventTrigger {
+                redefine refers port: Port = control
+                redefine refers event: Event = control.interface.police
+            }
+        }
+    }
+}
+class CrossroadSystem : SyncComponent {
+    refers control: Port subsets ports = controller.control
+    contains controller: CentralController subsets components
+    contains trafficLightA: TrafficLightController subsets components
+    contains trafficLightB: TrafficLightController subsets components
+    contains channel1: Channel subsets channels {
+        redefine refers inputPort: Port = controller.controlA
+        redefine refers outputPort: Port = trafficLightA.control
+    }
+    contains channel2: Channel subsets channels {
+        redefine refers inputPort: Port = controller.controlB
+        redefine refers outputPort: Port = trafficLightB.control
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class ControllerOperatingReachable : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.controller.Main.Operating
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class ControllerOperatingBothYellowReachable : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.controller.Main.Operating.OperatingRegion.BothYellow
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class ControllerOperatingBothRedReachable : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.controller.Main.Operating.OperatingRegion.BothRed
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class ControllerOperatingStoppingAReachable : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.controller.Main.Operating.OperatingRegion.StoppingA
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class ControllerOperatingStoppingBReachable : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.controller.Main.Operating.OperatingRegion.StoppingB
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class ControllerOperatingTrafficOnAReachable : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.controller.Main.Operating.OperatingRegion.TrafficOnA
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class ControllerOperatingTrafficOnBReachable : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.controller.Main.Operating.OperatingRegion.TrafficOnB
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class ControllerInterruptedReachable : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.controller.Main.Interrupted
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class ACanBeYellow : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.trafficLightA.Main.Normal.NormalRegion.Yellow
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class ACanBeRed : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.trafficLightA.Main.Normal.NormalRegion.Red
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class ACanBeGreen : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.trafficLightA.Main.Normal.NormalRegion.Green
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class ACanBeBlinkingYellow : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.trafficLightA.Main.Interrupted.InterruptedRegion.Yellow
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class ACanBeBlinkingBlack : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.trafficLightA.Main.Interrupted.InterruptedRegion.Black
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class BCanBeYellow : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.trafficLightB.Main.Normal.NormalRegion.Yellow
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class BCanBeRed : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.trafficLightB.Main.Normal.NormalRegion.Red
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class BCanBeGreen : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.trafficLightB.Main.Normal.NormalRegion.Green
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class BCanBeBlinkingYellow : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.trafficLightB.Main.Interrupted.InterruptedRegion.Yellow
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class BCanBeBlinkingBlack : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.trafficLightB.Main.Interrupted.InterruptedRegion.Black
+    }
+}
+@VerificationCase(VerificationResult::SAFE)
+class BothCannotBeGreen : GammaVerificationCase {
+    contains system: CrossroadSystem redefines component
+    redefine contains propertyExpression: AndOperatorExpression {
+        redefine contains left: IsStateActiveExpression {
+            redefine refers state: State = system.trafficLightA.Main.Normal.NormalRegion.Green
+        }
+        redefine contains right: IsStateActiveExpression {
+            redefine refers state: State = system.trafficLightB.Main.Normal.NormalRegion.Green
+        }
+    }
+}

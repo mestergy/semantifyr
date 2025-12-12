@@ -32,9 +32,9 @@ import hu.bme.mit.semantifyr.semantics.expression.MetaStaticExpressionEvaluatorP
 import hu.bme.mit.semantifyr.semantics.expression.RedefinitionAwareReferenceResolver
 import hu.bme.mit.semantifyr.semantics.expression.StaticExpressionEvaluatorProvider
 import hu.bme.mit.semantifyr.semantics.expression.evaluateTyped
+import hu.bme.mit.semantifyr.semantics.transformation.metrics.StaticMetricCalculator
 import hu.bme.mit.semantifyr.semantics.transformation.serializer.CompilationStateManager
 import hu.bme.mit.semantifyr.semantics.utils.OxstsFactory
-import hu.bme.mit.semantifyr.semantics.utils.allBranches
 import hu.bme.mit.semantifyr.semantics.utils.copy
 import hu.bme.mit.semantifyr.semantics.utils.eAllOfType
 import org.eclipse.xtext.EcoreUtil2
@@ -42,6 +42,9 @@ import org.eclipse.xtext.EcoreUtil2
 class OperationCallInliner : OperationVisitor<Unit>() {
 
     lateinit var instance: Instance
+
+    @Inject
+    private lateinit var staticMetricCalculator: StaticMetricCalculator
 
     @Inject
     private lateinit var expressionCallInliner: ExpressionCallInliner
@@ -63,6 +66,8 @@ class OperationCallInliner : OperationVisitor<Unit>() {
 
     @Inject
     private lateinit var redefinitionAwareReferenceResolver: RedefinitionAwareReferenceResolver
+
+    private var localVariableIndex: Int = 0
 
     private val processorQueue = ArrayDeque<Operation>()
 
@@ -86,8 +91,8 @@ class OperationCallInliner : OperationVisitor<Unit>() {
     }
 
     override fun visit(operation: ChoiceOperation) {
-        for (index in operation.allBranches.indices.reversed()) {
-            processorQueue.addFirst(operation.allBranches[index])
+        for (index in operation.branches.indices.reversed()) {
+            processorQueue.addFirst(operation.branches[index])
         }
     }
 
@@ -96,10 +101,12 @@ class OperationCallInliner : OperationVisitor<Unit>() {
     }
 
     override fun visit(operation: ForOperation) {
+        expressionCallInliner.process(operation.rangeExpression)
         processorQueue.addFirst(operation.body)
     }
 
     override fun visit(operation: IfOperation) {
+        expressionCallInliner.process(operation.guard)
         processorQueue.addFirst(operation.body)
         if (operation.`else` != null) {
             processorQueue.addFirst(operation.`else`)
@@ -146,8 +153,16 @@ class OperationCallInliner : OperationVisitor<Unit>() {
         compilationStateManager.commitModelState()
     }
 
+    private fun rewriteLocalVariables(operation: Operation) {
+        val localVars = operation.eAllOfType<LocalVarDeclarationOperation>().toList()
+
+        for (localVar in localVars) {
+            localVar.name += "$${localVariableIndex++}"
+        }
+    }
+
     private fun simplifyNestedSequence(operation: Operation): Boolean {
-        // TODO: this is duplicated from OperationFlattenerOptimizer -> should probably merge?
+        // TODO: this is duplicated from OperationFlattenerOptimizer -> should probably merge
         val sequenceOperation = operation.eAllOfType<SequenceOperation>().firstOrNull {
             it.steps.filterIsInstance<SequenceOperation>().any()
         }
@@ -227,7 +242,7 @@ class OperationCallInliner : OperationVisitor<Unit>() {
     private fun inlineTransitionCall(containerInstance: Instance, transitionDeclaration: TransitionDeclaration, callExpression: CallSuffixExpression): Operation {
         val containerInstanceReference = instanceReferenceProvider.getReference(containerInstance)
 
-        val actualTransition = redefinitionAwareReferenceResolver.resolve(containerInstance, transitionDeclaration) as TransitionDeclaration
+        val actualTransition = redefinitionAwareReferenceResolver.resolve(containerInstance.domain, transitionDeclaration) as TransitionDeclaration
 
         val inlined = OxstsFactory.createChoiceOperation().also {
             for (currentOperation in actualTransition.branches) {
@@ -239,6 +254,10 @@ class OperationCallInliner : OperationVisitor<Unit>() {
                 it.branches += inlinedOperation
             }
         }
+
+        rewriteLocalVariables(inlined)
+
+        staticMetricCalculator.addInlinedTransition(actualTransition)
 
         if (inlined.branches.size == 1) {
             return inlined.branches.single()
@@ -275,6 +294,14 @@ class OperationCallInliner : OperationVisitor<Unit>() {
             inlinedFor.steps += inlinedBody
         }
 
+        if (inlinedFor.steps.isEmpty()) {
+            return if (operation.`else` == null) {
+                inlinedFor
+            } else {
+                operation.`else`.copy()
+            }
+        }
+
         if (inlinedFor.steps.size == 1) {
             return inlinedFor.steps.single()
         }
@@ -296,11 +323,15 @@ class OperationCallInliner : OperationVisitor<Unit>() {
             inlinedChoice.branches += inlinedBody
         }
 
-        if (operation.`else` != null) {
-            inlinedChoice.`else` = operation.`else`.copy()
+        if (inlinedChoice.branches.isEmpty()) {
+            return if (operation.`else` == null) {
+                OxstsFactory.createSequenceOperation()
+            } else {
+                operation.`else`.copy()
+            }
         }
 
-        if (inlinedChoice.branches.size == 1 && inlinedChoice.`else` == null) {
+        if (inlinedChoice.branches.size == 1) {
             return inlinedChoice.branches.single()
         }
 

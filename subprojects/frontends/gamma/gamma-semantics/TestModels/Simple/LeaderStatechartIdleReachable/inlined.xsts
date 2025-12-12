@@ -1,0 +1,85 @@
+
+var $$root$$system$$leader$$control$$inputEvent: integer = - 1
+var $$root$$system$$leader$$control$$outputEvent: integer = - 1
+var $$root$$system$$leader$$workerControl$$inputEvent: integer = - 1
+var $$root$$system$$leader$$workerControl$$outputEvent: integer = - 1
+ctrl var $$root$$system$$leader$$Main$$activeState: integer = - 1
+var $$root$$system$$worker$$control$$inputEvent: integer = - 1
+var $$root$$system$$worker$$control$$outputEvent: integer = - 1
+ctrl var $$root$$system$$worker$$Main$$activeState: integer = - 1
+trans {
+	choice {
+		$$root$$system$$leader$$control$$inputEvent := - 1;
+	} or {
+		$$root$$system$$leader$$control$$inputEvent := 2;
+	} or {
+		$$root$$system$$leader$$control$$inputEvent := 3;
+	}
+	$$root$$system$$leader$$control$$outputEvent := - 1;
+	$$root$$system$$leader$$control$$outputEvent := - 1;
+	$$root$$system$$leader$$workerControl$$outputEvent := - 1;
+	choice {
+		local var anyRegionExecuted$0 : boolean = false;
+		choice {
+			choice {
+				assume $$root$$system$$leader$$control$$inputEvent == 2 && $$root$$system$$leader$$Main$$activeState == 0;
+				$$root$$system$$leader$$Main$$activeState := - 1;
+				$$root$$system$$leader$$workerControl$$outputEvent := 2;
+				$$root$$system$$leader$$Main$$activeState := 4;
+			} or {
+				assume $$root$$system$$leader$$control$$inputEvent == 3 && $$root$$system$$leader$$Main$$activeState == 4;
+				$$root$$system$$leader$$Main$$activeState := - 1;
+				$$root$$system$$leader$$workerControl$$outputEvent := 3;
+				$$root$$system$$leader$$Main$$activeState := 5;
+			}
+			anyRegionExecuted$0 := true;
+		} or {
+			assume !( $$root$$system$$leader$$control$$inputEvent == 2 && $$root$$system$$leader$$Main$$activeState == 0 );
+			assume !( $$root$$system$$leader$$control$$inputEvent == 3 && $$root$$system$$leader$$Main$$activeState == 4 );
+		}
+		assume anyRegionExecuted$0;
+	} or {
+		assume !( $$root$$system$$leader$$control$$inputEvent == 2 && $$root$$system$$leader$$Main$$activeState == 0 );
+		assume !( $$root$$system$$leader$$control$$inputEvent == 3 && $$root$$system$$leader$$Main$$activeState == 4 );
+	}
+	$$root$$system$$leader$$control$$inputEvent := - 1;
+	$$root$$system$$leader$$workerControl$$inputEvent := - 1;
+	$$root$$system$$worker$$control$$outputEvent := - 1;
+	choice {
+		local var anyRegionExecuted$1 : boolean = false;
+		choice {
+			choice {
+				assume $$root$$system$$worker$$control$$inputEvent == 2 && $$root$$system$$worker$$Main$$activeState == 1;
+				$$root$$system$$worker$$Main$$activeState := - 1;
+				$$root$$system$$worker$$Main$$activeState := 6;
+			} or {
+				assume $$root$$system$$worker$$control$$inputEvent == 3 && $$root$$system$$worker$$Main$$activeState == 6;
+				$$root$$system$$worker$$Main$$activeState := - 1;
+				$$root$$system$$worker$$Main$$activeState := 7;
+			}
+			anyRegionExecuted$1 := true;
+		} or {
+			assume !( $$root$$system$$worker$$control$$inputEvent == 2 && $$root$$system$$worker$$Main$$activeState == 1 );
+			assume !( $$root$$system$$worker$$control$$inputEvent == 3 && $$root$$system$$worker$$Main$$activeState == 6 );
+		}
+		assume anyRegionExecuted$1;
+	} or {
+		assume !( $$root$$system$$worker$$control$$inputEvent == 2 && $$root$$system$$worker$$Main$$activeState == 1 );
+		assume !( $$root$$system$$worker$$control$$inputEvent == 3 && $$root$$system$$worker$$Main$$activeState == 6 );
+	}
+	$$root$$system$$worker$$control$$inputEvent := - 1;
+	if ( $$root$$system$$leader$$workerControl$$outputEvent != - 1 ) {
+		$$root$$system$$worker$$control$$inputEvent := $$root$$system$$leader$$workerControl$$outputEvent;
+	}
+	$$root$$system$$leader$$control$$inputEvent := - 1;
+	$$root$$system$$leader$$control$$outputEvent := - 1;
+}
+init {
+	$$root$$system$$leader$$Main$$activeState := 0;
+	$$root$$system$$worker$$Main$$activeState := 1;
+}
+env {
+}
+prop {
+	!( $$root$$system$$leader$$Main$$activeState == 0 )
+}

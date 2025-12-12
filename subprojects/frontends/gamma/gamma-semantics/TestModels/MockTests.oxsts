@@ -1,0 +1,204 @@
+package MockTests
+
+import semantifyr::verification
+import semantifyr::gamma::expressions
+import semantifyr::gamma::variables
+import semantifyr::gamma::statecharts
+import semantifyr::gamma::components
+import semantifyr::gamma::triggers
+import semantifyr::gamma::actions
+import semantifyr::gamma::events
+import semantifyr::gamma::ports
+import semantifyr::gamma::verification
+import semantifyr::gamma::events
+
+class MockInterface : Interface {
+    @Shared
+    contains ping1: Event subsets outputEvents
+    @Shared
+    contains ping2: Event subsets outputEvents
+}
+
+class MockStatechart : Statechart {
+    contains controlA: RequiredPort subsets ports {
+        redefine contains interface: MockInterface
+    }
+    contains controlB: ProvidedPort subsets ports {
+        redefine contains interface: MockInterface
+    }
+
+    contains Main: Region subsets regions {
+        contains StateA: State subsets states {
+        }
+        contains StateB: State subsets states {
+        }
+        contains StateC: State subsets states {
+        } 
+
+        contains entryTran: EntryTransition subsets entryTransitions {
+            redefine refers to: State = StateA
+        }
+
+        contains tranStateAToStateB: Transition subsets transitions {
+            redefine refers from: State = StateA
+            redefine refers to: State = StateB
+            redefine contains trigger: EventTrigger {
+                redefine refers port: Port = controlA
+                redefine refers event: Event = controlA.interface.ping1
+            }
+            contains action1: RaiseEventAction subsets actions {
+                redefine refers port: Port = controlB
+                redefine refers event: Event = controlB.interface.ping1
+            }
+        }
+
+        contains tranStateBToStateC: Transition subsets transitions {
+            redefine refers from: State = StateB
+            redefine refers to: State = StateC
+            redefine contains trigger: EventTrigger {
+                redefine refers port: Port = controlA
+                redefine refers event: Event = controlA.interface.ping1
+            }
+        }
+
+        contains tranStateCToStateA: Transition subsets transitions {
+            redefine refers from: State = StateC
+            redefine refers to: State = StateA
+            redefine contains trigger: EventTrigger {
+                redefine refers port: Port = controlB
+                redefine refers event: Event = controlB.interface.ping2
+            }
+        }
+    }
+}
+
+class OtherStatechart : Statechart {
+    contains control: ProvidedPort subsets ports {
+        redefine contains interface: MockInterface
+    }
+
+    contains Main: Region subsets regions {
+        contains S0: State subsets states {
+        }
+        contains S1: State subsets states {
+        }
+        contains S2: State subsets states {
+        } 
+
+        contains entryTran2: EntryTransition subsets entryTransitions {
+            redefine refers to: State = S0
+        }
+
+        contains tranS0ToS1: Transition subsets transitions {
+            redefine refers from: State = S0
+            redefine refers to: State = S1
+        }
+
+        contains tranS1ToS2: Transition subsets transitions {
+            redefine refers from: State = S1
+            redefine refers to: State = S2
+            redefine contains trigger: EventTrigger {
+                redefine refers port: Port = control
+                redefine refers event: Event = control.interface.ping1
+            }
+        }
+
+        contains tranS2ToS0: Transition subsets transitions {
+            redefine refers from: State = S2
+            redefine refers to: State = S0
+            redefine contains trigger: EventTrigger {
+                redefine refers port: Port = control
+                redefine refers event: Event = control.interface.ping2
+            }
+        }
+    }
+}
+
+/*
+class MockComponent : Component {
+    contains provided: ProvidedPort subsets ports {
+        redefine contains interface: MockInterface
+    }
+    contains required: RequiredPort subsets ports {
+        redefine contains interface: MockInterface
+    }
+} */
+
+
+class MockSystem : SyncComponent {
+    refers control: Port subsets ports = mainSC.controlA
+    contains mainSC: MockStatechart subsets components
+    contains sideSC: OtherStatechart subsets components
+    contains channel1: Channel subsets channels {
+        redefine refers inputPort: Port = mainSC.controlA
+        redefine refers outputPort: Port = sideSC.control
+    }
+} 
+
+/*class MockTestSystem : Component {
+    contains mockSystem: MockSystem subsets components
+}*/
+
+@VerificationCase(VerificationResult::UNSAFE)
+class MockStatechartStateAReachable : GammaVerificationCase {
+    contains system: MockSystem redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.mainSC.Main.StateA
+    }
+}
+
+ 
+// @VerificationCase(VerificationResult::UNSAFE)
+// class C1_S0_Reachable : GammaVerificationCase {
+//     contains system: MockSystem redefines component
+//     contains propertyExpression: IsStateActiveExpression {
+//         refers state: State = system.c1.Main.S0
+//     }
+// }
+
+/*
+@VerificationCase(VerificationResult::UNSAFE)
+class C1_S1_Reachable : GammaVerificationCase {
+    contains system: MockSystem redefines component
+    contains propertyExpression: IsStateActiveExpression {
+        refers state: State = system.c1.Main.S1
+    }
+}
+
+@VerificationCase(VerificationResult::UNSAFE)
+class C1_S2_Reachable : GammaVerificationCase {
+    contains system: MockSystem redefines component
+    contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.c1.Main.S2
+    }
+}
+
+@VerificationCase(VerificationResult::UNSAFE)
+class C2_S0_Reachable : GammaVerificationCase {
+    contains system: MockSystem redefines component
+    contains propertyExpression: IsStateActiveExpression {
+        refers state: State = system.c2.Main.S0
+    }
+}
+
+@VerificationCase(VerificationResult::UNSAFE)
+class C2_S1_Reachable : GammaVerificationCase {
+    contains system: MockSystem redefines component
+    contains propertyExpression: IsStateActiveExpression {
+        refers state: State = system.c2.Main.S1
+    }
+}
+
+@VerificationCase(VerificationResult::UNSAFE)
+class C2_S2_Reachable : GammaVerificationCase {
+    contains system: MockSystem redefines component
+    contains propertyExpression: IsStateActiveExpression {
+        refers state: State = system.c2.Main.S2
+    }
+}
+    
+
+
+
+*/
+

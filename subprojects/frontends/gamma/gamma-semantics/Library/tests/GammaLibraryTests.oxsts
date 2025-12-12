@@ -1,0 +1,43 @@
+package semantifyr::gamma::action::tests
+
+import semantifyr::gamma::ports
+import semantifyr::gamma::components
+import semantifyr::gamma::events
+import semantifyr::gamma::actions
+/*
+class MockedEvent1 : Event
+class MockedEvent2 : Event
+
+class MockedInterface : Interface {
+    features testEvent1: MockedEvent1 subsets inputEvents
+    features testEvent2: MockedEvent2 subsets outputEvents
+}
+
+class MockedPort : Port {
+    redefine contains interface: MockedInterface
+    features testEvent1: MockedEvent1 subsets inputEvents
+    features testEvent2: MockedEvent2 subsets outputEvents
+
+}
+
+class anotherMockedPort : Port {
+    redefine contains interface: MockedInterface
+    features testEvent1: MockedEvent1 subsets inputEvents
+    features testEvent2: MockedEvent2 subsets outputEvents
+
+}
+
+class MockedActionTestsComponent : Component {
+    contains mockedPort: MockedPort subsets ports
+    contains anotherMockedPort: MockedPort subsets ports
+}
+
+@VerificationCase(VerificationResult::SAFE)
+class MockedPortInputEventResetTest : GammaVerificationCase {
+    contains component: MockedActionTestsComponent redefines component
+
+    redefine contains propertyExpression: EqualsExpression {
+        redefine refers leftOperand: Expression = component.mockedPort.hasInputEvent(component.mockedPort.testEvent1)
+        redefine refers rightOperand: Expression = BooleanLiteralExpression { redefine value: Boolean = false }
+    }
+} */

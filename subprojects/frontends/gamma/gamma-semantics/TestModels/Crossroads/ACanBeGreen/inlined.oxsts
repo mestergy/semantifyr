@@ -1,0 +1,427 @@
+inlined oxsts of Crossroads::ACanBeGreen
+
+var '$$root$$system$$controller$$control$$inputEvent': int := - 1
+var '$$root$$system$$controller$$control$$outputEvent': int := - 1
+var '$$root$$system$$controller$$controlA$$inputEvent': int := - 1
+var '$$root$$system$$controller$$controlA$$outputEvent': int := - 1
+var '$$root$$system$$controller$$controlB$$inputEvent': int := - 1
+var '$$root$$system$$controller$$controlB$$outputEvent': int := - 1
+var '$$root$$system$$controller$$toggleTimeout$$remainingTime': int := 0
+@Control
+var '$$root$$system$$controller$$Main$$activeState': int := - 1
+var '$$root$$system$$trafficLightA$$control$$inputEvent': int := - 1
+var '$$root$$system$$trafficLightA$$control$$outputEvent': int := - 1
+var '$$root$$system$$trafficLightA$$lightControl$$inputEvent': int := - 1
+var '$$root$$system$$trafficLightA$$lightControl$$outputEvent': int := - 1
+var '$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime': int := 0
+@Control
+var '$$root$$system$$trafficLightA$$Main$$activeState': int := - 1
+var '$$root$$system$$trafficLightB$$control$$inputEvent': int := - 1
+var '$$root$$system$$trafficLightB$$control$$outputEvent': int := - 1
+var '$$root$$system$$trafficLightB$$lightControl$$inputEvent': int := - 1
+var '$$root$$system$$trafficLightB$$lightControl$$outputEvent': int := - 1
+var '$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime': int := 0
+@Control
+var '$$root$$system$$trafficLightB$$Main$$activeState': int := - 1
+@Control
+var '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState': int := - 1
+@Control
+var '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState': int := - 1
+@Control
+var '$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState': int := - 1
+@Control
+var '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState': int := - 1
+@Control
+var '$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState': int := - 1
+
+init {
+	'$$root$$system$$controller$$Main$$activeState' := 0
+	'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := 1
+	'$$root$$system$$controller$$toggleTimeout$$remainingTime' := 1
+	'$$root$$system$$trafficLightA$$Main$$activeState' := 2
+	'$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' := 3
+	'$$root$$system$$trafficLightA$$lightControl$$outputEvent' := 4
+	'$$root$$system$$trafficLightB$$Main$$activeState' := 5
+	'$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' := 6
+	'$$root$$system$$trafficLightB$$lightControl$$outputEvent' := 4
+}
+
+tran {
+	choice {
+		'$$root$$system$$controller$$control$$inputEvent' := - 1
+	} or {
+		'$$root$$system$$controller$$control$$inputEvent' := 7
+	} or {
+		'$$root$$system$$controller$$control$$inputEvent' := 8
+	}
+	'$$root$$system$$controller$$control$$outputEvent' := - 1
+	'$$root$$system$$controller$$control$$outputEvent' := - 1
+	'$$root$$system$$controller$$controlA$$outputEvent' := - 1
+	'$$root$$system$$controller$$controlB$$outputEvent' := - 1
+	choice {
+		var 'anyRegionExecuted$0' := false
+		choice {
+			assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 1 ))
+			assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 9 ))
+			assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 10 ))
+			assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 11 ))
+			assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 12 ))
+			assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 13 ))
+			choice {
+				assume ('$$root$$system$$controller$$control$$inputEvent' == 7 && '$$root$$system$$controller$$Main$$activeState' == 0)
+				'$$root$$system$$controller$$Main$$activeState' := - 1
+				if ('$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 1) {
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := - 1
+				}
+				if ('$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 9) {
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := - 1
+				}
+				if ('$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 10) {
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := - 1
+				}
+				if ('$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 11) {
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := - 1
+				}
+				if ('$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 12) {
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := - 1
+				}
+				if ('$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 13) {
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := - 1
+				}
+				'$$root$$system$$controller$$Main$$activeState' := 14
+				'$$root$$system$$controller$$controlA$$outputEvent' := 7
+				'$$root$$system$$controller$$controlB$$outputEvent' := 7
+				'$$root$$system$$controller$$controlA$$outputEvent' := 7
+				'$$root$$system$$controller$$controlB$$outputEvent' := 7
+			} or {
+				assume ('$$root$$system$$controller$$control$$inputEvent' == 7 && '$$root$$system$$controller$$Main$$activeState' == 14)
+				'$$root$$system$$controller$$Main$$activeState' := - 1
+				'$$root$$system$$controller$$Main$$activeState' := 0
+				'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := 1
+				'$$root$$system$$controller$$toggleTimeout$$remainingTime' := 1
+			}
+			'anyRegionExecuted$0' := true
+		} or {
+			var 'anyRegionExecuted$1' := false
+			choice {
+				choice {
+					assume ('$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 1)
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := - 1
+					'$$root$$system$$controller$$controlA$$outputEvent' := 8
+					'$$root$$system$$controller$$controlB$$outputEvent' := 8
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := 9
+					'$$root$$system$$controller$$toggleTimeout$$remainingTime' := 2
+				} or {
+					assume ('$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 9)
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := - 1
+					'$$root$$system$$controller$$controlA$$outputEvent' := 8
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := 10
+					'$$root$$system$$controller$$toggleTimeout$$remainingTime' := 2
+				} or {
+					assume ('$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 10)
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := - 1
+					'$$root$$system$$controller$$controlA$$outputEvent' := 8
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := 11
+					'$$root$$system$$controller$$toggleTimeout$$remainingTime' := 1
+				} or {
+					assume ('$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 11)
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := - 1
+					'$$root$$system$$controller$$controlA$$outputEvent' := 8
+					'$$root$$system$$controller$$controlB$$outputEvent' := 8
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := 12
+					'$$root$$system$$controller$$toggleTimeout$$remainingTime' := 2
+				} or {
+					assume ('$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 12)
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := - 1
+					'$$root$$system$$controller$$controlB$$outputEvent' := 8
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := 13
+					'$$root$$system$$controller$$toggleTimeout$$remainingTime' := 1
+				} or {
+					assume ('$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 13)
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := - 1
+					'$$root$$system$$controller$$controlA$$outputEvent' := 8
+					'$$root$$system$$controller$$controlB$$outputEvent' := 8
+					'$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' := 10
+					'$$root$$system$$controller$$toggleTimeout$$remainingTime' := 2
+				}
+				'anyRegionExecuted$1' := true
+			} or {
+				assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 1 ))
+				assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 9 ))
+				assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 10 ))
+				assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 11 ))
+				assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 12 ))
+				assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 13 ))
+			}
+			assume ('anyRegionExecuted$1')
+			'anyRegionExecuted$0' := true
+		} or {
+			assume (!( '$$root$$system$$controller$$control$$inputEvent' == 7 && '$$root$$system$$controller$$Main$$activeState' == 0 ))
+			assume (!( '$$root$$system$$controller$$control$$inputEvent' == 7 && '$$root$$system$$controller$$Main$$activeState' == 14 ))
+			assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 1 ))
+			assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 9 ))
+			assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 10 ))
+			assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 11 ))
+			assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 12 ))
+			assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 13 ))
+		}
+		assume ('anyRegionExecuted$0')
+	} or {
+		assume (!( '$$root$$system$$controller$$control$$inputEvent' == 7 && '$$root$$system$$controller$$Main$$activeState' == 0 ))
+		assume (!( '$$root$$system$$controller$$control$$inputEvent' == 7 && '$$root$$system$$controller$$Main$$activeState' == 14 ))
+		assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 1 ))
+		assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 9 ))
+		assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 10 ))
+		assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 11 ))
+		assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 12 ))
+		assume (!( '$$root$$system$$controller$$toggleTimeout$$remainingTime' <= 0 && '$$root$$system$$controller$$Main$$Operating$$OperatingRegion$$activeState' == 13 ))
+	}
+	'$$root$$system$$controller$$control$$inputEvent' := - 1
+	'$$root$$system$$controller$$controlA$$inputEvent' := - 1
+	'$$root$$system$$controller$$controlB$$inputEvent' := - 1
+	'$$root$$system$$trafficLightA$$control$$outputEvent' := - 1
+	'$$root$$system$$trafficLightA$$lightControl$$outputEvent' := - 1
+	choice {
+		var 'anyRegionExecuted$2' := false
+		choice {
+			assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 3 ))
+			assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 15 ))
+			assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 16 ))
+			assume (!( '$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' == 17 ))
+			assume (!( '$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' == 18 ))
+			choice {
+				assume ('$$root$$system$$trafficLightA$$control$$inputEvent' == 7 && '$$root$$system$$trafficLightA$$Main$$activeState' == 2)
+				'$$root$$system$$trafficLightA$$Main$$activeState' := - 1
+				if ('$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 3) {
+					'$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' := - 1
+				}
+				if ('$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 15) {
+					'$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' := - 1
+				}
+				if ('$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 16) {
+					'$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' := - 1
+				}
+				'$$root$$system$$trafficLightA$$Main$$activeState' := 19
+				'$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' := 18
+				'$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' := 1
+				'$$root$$system$$trafficLightA$$lightControl$$outputEvent' := 4
+			} or {
+				assume ('$$root$$system$$trafficLightA$$control$$inputEvent' == 7 && '$$root$$system$$trafficLightA$$Main$$activeState' == 19)
+				'$$root$$system$$trafficLightA$$Main$$activeState' := - 1
+				if ('$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' == 18) {
+					'$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' := - 1
+				}
+				if ('$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' == 17) {
+					'$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' := - 1
+				}
+				'$$root$$system$$trafficLightA$$Main$$activeState' := 2
+				'$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' := 3
+				'$$root$$system$$trafficLightA$$lightControl$$outputEvent' := 4
+			}
+			'anyRegionExecuted$2' := true
+		} or {
+			choice {
+				var 'anyRegionExecuted$3' := false
+				choice {
+					choice {
+						assume ('$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 3)
+						'$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' := - 1
+						'$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' := 15
+						'$$root$$system$$trafficLightA$$lightControl$$outputEvent' := 20
+					} or {
+						assume ('$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 15)
+						'$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' := - 1
+						'$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' := 16
+						'$$root$$system$$trafficLightA$$lightControl$$outputEvent' := 21
+					} or {
+						assume ('$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 16)
+						'$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' := - 1
+						'$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' := 3
+						'$$root$$system$$trafficLightA$$lightControl$$outputEvent' := 4
+					}
+					'anyRegionExecuted$3' := true
+				} or {
+					assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 3 ))
+					assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 15 ))
+					assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 16 ))
+				}
+				assume ('anyRegionExecuted$3')
+			} or {
+				var 'anyRegionExecuted$4' := false
+				choice {
+					choice {
+						assume ('$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' == 17)
+						'$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' := - 1
+						'$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' := 18
+						'$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' := 1
+						'$$root$$system$$trafficLightA$$lightControl$$outputEvent' := 4
+					} or {
+						assume ('$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' == 18)
+						'$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' := - 1
+						'$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' := 17
+						'$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' := 1
+						'$$root$$system$$trafficLightA$$lightControl$$outputEvent' := 22
+					}
+					'anyRegionExecuted$4' := true
+				} or {
+					assume (!( '$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' == 17 ))
+					assume (!( '$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' == 18 ))
+				}
+				assume ('anyRegionExecuted$4')
+			}
+			'anyRegionExecuted$2' := true
+		} or {
+			assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 7 && '$$root$$system$$trafficLightA$$Main$$activeState' == 2 ))
+			assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 7 && '$$root$$system$$trafficLightA$$Main$$activeState' == 19 ))
+			assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 3 ))
+			assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 15 ))
+			assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 16 ))
+			assume (!( '$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' == 17 ))
+			assume (!( '$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' == 18 ))
+		}
+		assume ('anyRegionExecuted$2')
+	} or {
+		assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 7 && '$$root$$system$$trafficLightA$$Main$$activeState' == 2 ))
+		assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 7 && '$$root$$system$$trafficLightA$$Main$$activeState' == 19 ))
+		assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 3 ))
+		assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 15 ))
+		assume (!( '$$root$$system$$trafficLightA$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 16 ))
+		assume (!( '$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' == 17 ))
+		assume (!( '$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightA$$Main$$Interrupted$$InterruptedRegion$$activeState' == 18 ))
+	}
+	'$$root$$system$$trafficLightA$$control$$inputEvent' := - 1
+	'$$root$$system$$trafficLightA$$lightControl$$inputEvent' := - 1
+	'$$root$$system$$trafficLightB$$control$$outputEvent' := - 1
+	'$$root$$system$$trafficLightB$$lightControl$$outputEvent' := - 1
+	choice {
+		var 'anyRegionExecuted$5' := false
+		choice {
+			assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 6 ))
+			assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 23 ))
+			assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 24 ))
+			assume (!( '$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' == 25 ))
+			assume (!( '$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' == 26 ))
+			choice {
+				assume ('$$root$$system$$trafficLightB$$control$$inputEvent' == 7 && '$$root$$system$$trafficLightB$$Main$$activeState' == 5)
+				'$$root$$system$$trafficLightB$$Main$$activeState' := - 1
+				if ('$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 6) {
+					'$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' := - 1
+				}
+				if ('$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 23) {
+					'$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' := - 1
+				}
+				if ('$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 24) {
+					'$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' := - 1
+				}
+				'$$root$$system$$trafficLightB$$Main$$activeState' := 27
+				'$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' := 26
+				'$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' := 1
+				'$$root$$system$$trafficLightB$$lightControl$$outputEvent' := 4
+			} or {
+				assume ('$$root$$system$$trafficLightB$$control$$inputEvent' == 7 && '$$root$$system$$trafficLightB$$Main$$activeState' == 27)
+				'$$root$$system$$trafficLightB$$Main$$activeState' := - 1
+				if ('$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' == 26) {
+					'$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' := - 1
+				}
+				if ('$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' == 25) {
+					'$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' := - 1
+				}
+				'$$root$$system$$trafficLightB$$Main$$activeState' := 5
+				'$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' := 6
+				'$$root$$system$$trafficLightB$$lightControl$$outputEvent' := 4
+			}
+			'anyRegionExecuted$5' := true
+		} or {
+			choice {
+				var 'anyRegionExecuted$6' := false
+				choice {
+					choice {
+						assume ('$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 6)
+						'$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' := - 1
+						'$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' := 23
+						'$$root$$system$$trafficLightB$$lightControl$$outputEvent' := 20
+					} or {
+						assume ('$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 23)
+						'$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' := - 1
+						'$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' := 24
+						'$$root$$system$$trafficLightB$$lightControl$$outputEvent' := 21
+					} or {
+						assume ('$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 24)
+						'$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' := - 1
+						'$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' := 6
+						'$$root$$system$$trafficLightB$$lightControl$$outputEvent' := 4
+					}
+					'anyRegionExecuted$6' := true
+				} or {
+					assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 6 ))
+					assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 23 ))
+					assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 24 ))
+				}
+				assume ('anyRegionExecuted$6')
+			} or {
+				var 'anyRegionExecuted$7' := false
+				choice {
+					choice {
+						assume ('$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' == 25)
+						'$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' := - 1
+						'$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' := 26
+						'$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' := 1
+						'$$root$$system$$trafficLightB$$lightControl$$outputEvent' := 4
+					} or {
+						assume ('$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' == 26)
+						'$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' := - 1
+						'$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' := 25
+						'$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' := 1
+						'$$root$$system$$trafficLightB$$lightControl$$outputEvent' := 22
+					}
+					'anyRegionExecuted$7' := true
+				} or {
+					assume (!( '$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' == 25 ))
+					assume (!( '$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' == 26 ))
+				}
+				assume ('anyRegionExecuted$7')
+			}
+			'anyRegionExecuted$5' := true
+		} or {
+			assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 7 && '$$root$$system$$trafficLightB$$Main$$activeState' == 5 ))
+			assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 7 && '$$root$$system$$trafficLightB$$Main$$activeState' == 27 ))
+			assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 6 ))
+			assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 23 ))
+			assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 24 ))
+			assume (!( '$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' == 25 ))
+			assume (!( '$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' == 26 ))
+		}
+		assume ('anyRegionExecuted$5')
+	} or {
+		assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 7 && '$$root$$system$$trafficLightB$$Main$$activeState' == 5 ))
+		assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 7 && '$$root$$system$$trafficLightB$$Main$$activeState' == 27 ))
+		assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 6 ))
+		assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 23 ))
+		assume (!( '$$root$$system$$trafficLightB$$control$$inputEvent' == 8 && '$$root$$system$$trafficLightB$$Main$$Normal$$NormalRegion$$activeState' == 24 ))
+		assume (!( '$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' == 25 ))
+		assume (!( '$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' <= 0 && '$$root$$system$$trafficLightB$$Main$$Interrupted$$InterruptedRegion$$activeState' == 26 ))
+	}
+	'$$root$$system$$trafficLightB$$control$$inputEvent' := - 1
+	'$$root$$system$$trafficLightB$$lightControl$$inputEvent' := - 1
+	if ('$$root$$system$$controller$$controlA$$outputEvent' != - 1) {
+		'$$root$$system$$trafficLightA$$control$$inputEvent' := '$$root$$system$$controller$$controlA$$outputEvent'
+	}
+	if ('$$root$$system$$controller$$controlB$$outputEvent' != - 1) {
+		'$$root$$system$$trafficLightB$$control$$inputEvent' := '$$root$$system$$controller$$controlB$$outputEvent'
+	}
+	'$$root$$system$$controller$$control$$inputEvent' := - 1
+	'$$root$$system$$controller$$control$$outputEvent' := - 1
+	if ('$$root$$system$$controller$$toggleTimeout$$remainingTime' > 0) {
+		'$$root$$system$$controller$$toggleTimeout$$remainingTime' := '$$root$$system$$controller$$toggleTimeout$$remainingTime' - 1
+	}
+	if ('$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' > 0) {
+		'$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' := '$$root$$system$$trafficLightA$$blinkingTimeout$$remainingTime' - 1
+	}
+	if ('$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' > 0) {
+		'$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' := '$$root$$system$$trafficLightB$$blinkingTimeout$$remainingTime' - 1
+	}
+}
+
+prop {
+	!( '$$root$$system$$trafficLightA$$Main$$Normal$$NormalRegion$$activeState' == 16 )
+}

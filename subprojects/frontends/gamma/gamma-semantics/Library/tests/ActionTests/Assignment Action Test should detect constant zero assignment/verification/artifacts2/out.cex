@@ -1,0 +1,21 @@
+(XstsStateSequence
+  (XstsState pre_init last_env
+    (ExplState ($$root$$executed false)
+               ($$root$$mockExpression$$value 1)
+               ($$root$$mockVariable$$isSet false)
+               ($$root$$mockVariable$$value 0)))
+  (XstsState post_init last_internal
+    (ExplState ($$root$$executed false)
+               ($$root$$mockExpression$$value 1)
+               ($$root$$mockVariable$$isSet false)
+               ($$root$$mockVariable$$value 0)))
+  (XstsState post_init last_env
+    (ExplState ($$root$$executed false)
+               ($$root$$mockExpression$$value 1)
+               ($$root$$mockVariable$$isSet false)
+               ($$root$$mockVariable$$value 0)))
+  (XstsState post_init last_internal
+    (ExplState ($$root$$executed true)
+               ($$root$$mockExpression$$value 1)
+               ($$root$$mockVariable$$isSet true)
+               ($$root$$mockVariable$$value 0))))

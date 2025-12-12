@@ -1,0 +1,19 @@
+(XstsStateSequence
+  (XstsState pre_init last_env
+    (ExplState ($$root$$system$$mainSC$$Main$$activeState -1)
+               ($$root$$system$$mainSC$$controlA$$inputEvent -1)
+               ($$root$$system$$mainSC$$controlA$$outputEvent -1)
+               ($$root$$system$$mainSC$$controlB$$inputEvent -1)
+               ($$root$$system$$mainSC$$controlB$$outputEvent -1)
+               ($$root$$system$$sideSC$$Main$$activeState -1)
+               ($$root$$system$$sideSC$$control$$inputEvent -1)
+               ($$root$$system$$sideSC$$control$$outputEvent -1)))
+  (XstsState post_init last_internal
+    (ExplState ($$root$$system$$mainSC$$Main$$activeState 0)
+               ($$root$$system$$mainSC$$controlA$$inputEvent -1)
+               ($$root$$system$$mainSC$$controlA$$outputEvent -1)
+               ($$root$$system$$mainSC$$controlB$$inputEvent -1)
+               ($$root$$system$$mainSC$$controlB$$outputEvent -1)
+               ($$root$$system$$sideSC$$Main$$activeState 1)
+               ($$root$$system$$sideSC$$control$$inputEvent -1)
+               ($$root$$system$$sideSC$$control$$outputEvent -1))))

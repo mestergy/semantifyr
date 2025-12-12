@@ -1,0 +1,18 @@
+
+var $$root$$executed: boolean = false
+var $$root$$mockVariable$$isSet: boolean = false
+var $$root$$mockVariable$$value: integer = 0
+var $$root$$mockExpression$$value: integer
+trans {
+	assume $$root$$executed == false;
+	$$root$$mockVariable$$isSet := true;
+	$$root$$mockVariable$$value := 0;
+	$$root$$executed := true;
+}
+init {
+}
+env {
+}
+prop {
+	$$root$$executed == false || ( $$root$$mockVariable$$isSet == true && $$root$$mockVariable$$value == $$root$$mockExpression$$value )
+}

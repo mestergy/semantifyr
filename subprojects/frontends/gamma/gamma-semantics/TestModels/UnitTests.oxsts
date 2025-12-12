@@ -1,0 +1,77 @@
+package UnitTests
+
+import semantifyr::verification
+import semantifyr::gamma::expressions
+import semantifyr::gamma::variables
+import semantifyr::gamma::statecharts
+import semantifyr::gamma::components
+import semantifyr::gamma::triggers
+import semantifyr::gamma::actions
+import semantifyr::gamma::events
+import semantifyr::gamma::ports
+import semantifyr::gamma::verification
+
+class TestEventA : Event
+class TestEventB : Event
+
+class ComponentA : Component
+
+class TestInterface : Interface {
+    @Shared
+    contains eIn: Event subsets inputEvents
+    @Shared
+    contains eOut: Event subsets outputEvents
+}
+
+class TestSystem : Component {
+    contains provided: ProvidedPort subsets ports {
+        redefine contains interface: TestInterface
+    }
+    contains required: RequiredPort subsets ports {
+        redefine contains interface: TestInterface
+    }
+}
+
+/* 
+@VerificationCase(VerificationResult::UNSAFE)
+class FirstTest : GammaVerificationCase {
+    tran testEventCreation() {
+        var eventA: TestEventA := TestEventA()
+        var eventB: TestEventB := TestEventB()
+
+        // Verify that events are created successfully
+        verification::assert(eventA != null)
+        verification::assert(eventB != null)
+    }
+} */
+ 
+/*
+class UnitTests {
+@VerificationCase(VerificationResult::UNSAFE)
+    tran testPortEventFlow() {
+        var system: TestSystem := TestSystem()
+
+        var eventA: TestEventA := TestEventA()
+        var eventB: TestEventB := TestEventB()
+
+        // Set output event on provided port
+        system.provided.setOutputEvent := eventA
+
+        // Simulate event flow to required port
+        if (system.provided.hasOutput()) {
+            var outputEvent: Event := system.provided.outputEvent
+            system.required.setInputEvent := outputEvent
+        }
+
+        // Verify that the required port received the correct event
+        verification::assert(system.required.hasInputEvent(eventA))
+
+        // Reset events
+        system.provided.resetOutputEvent(eventA)
+        system.required.resetInputEvent(eventA)
+
+        // Verify that events are reset
+        verification::assert(!system.provided.hasOutput())
+        verification::assert(!system.required.hasInput())
+    }
+} */

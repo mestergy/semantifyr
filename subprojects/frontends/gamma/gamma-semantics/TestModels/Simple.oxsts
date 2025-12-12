@@ -1,0 +1,163 @@
+package Simple
+
+import semantifyr::verification
+import semantifyr::gamma::expressions
+import semantifyr::gamma::variables
+import semantifyr::gamma::statecharts
+import semantifyr::gamma::components
+import semantifyr::gamma::triggers
+import semantifyr::gamma::actions
+import semantifyr::gamma::events
+import semantifyr::gamma::ports
+import semantifyr::gamma::verification
+
+class Control : Interface {
+    @Shared
+    contains start: Event subsets outputEvents
+    @Shared
+    contains stop: Event subsets outputEvents
+}
+class LeaderStatechart : Statechart {
+    contains control: RequiredPort subsets ports {
+        redefine contains interface: Control
+    }
+    contains workerControl: ProvidedPort subsets ports {
+        redefine contains interface: Control
+    }
+    contains Main: Region subsets regions {
+        contains Idle: State subsets states {
+        }
+        contains Operational: State subsets states {
+        }
+        contains Stopped: State subsets states {
+        }
+        contains Unreachable: State subsets states {
+        }
+        contains transition1: EntryTransition subsets entryTransitions {
+            redefine refers to: State = Idle
+        }
+        contains transition2: Transition subsets transitions {
+            redefine refers from: State = Idle
+            redefine refers to: State = Operational
+            redefine contains trigger: EventTrigger {
+                redefine refers port: Port = control
+                redefine refers event: Event = control.interface.start
+            }
+            contains action1: RaiseEventAction subsets actions {
+                redefine refers port: Port = workerControl
+                redefine refers event: Event = workerControl.interface.start
+            }
+        }
+        contains transition3: Transition subsets transitions {
+            redefine refers from: State = Operational
+            redefine refers to: State = Stopped
+            redefine contains trigger: EventTrigger {
+                redefine refers port: Port = control
+                redefine refers event: Event = control.interface.stop
+            }
+            contains action2: RaiseEventAction subsets actions {
+                redefine refers port: Port = workerControl
+                redefine refers event: Event = workerControl.interface.stop
+            }
+        }
+    }
+}
+class WorkerStatechart : Statechart {
+    contains control: RequiredPort subsets ports {
+        redefine contains interface: Control
+    }
+    contains Main: Region subsets regions {
+        contains Idle: State subsets states {
+        }
+        contains Operational: State subsets states {
+        }
+        contains Stopped: State subsets states {
+        }
+        contains Unreachable: State subsets states {
+        }
+        contains transition4: EntryTransition subsets entryTransitions {
+            redefine refers to: State = Idle
+        }
+        contains transition5: Transition subsets transitions {
+            redefine refers from: State = Idle
+            redefine refers to: State = Operational
+            redefine contains trigger: EventTrigger {
+                redefine refers port: Port = control
+                redefine refers event: Event = control.interface.start
+            }
+        }
+        contains transition6: Transition subsets transitions {
+            redefine refers from: State = Operational
+            redefine refers to: State = Stopped
+            redefine contains trigger: EventTrigger {
+                redefine refers port: Port = control
+                redefine refers event: Event = control.interface.stop
+            }
+        }
+    }
+}
+class System : SyncComponent {
+    refers control: Port subsets ports = leader.control
+    contains leader: LeaderStatechart subsets components
+    contains worker: WorkerStatechart subsets components
+    contains channel1: Channel subsets channels {
+        redefine refers inputPort: Port = leader.workerControl
+        redefine refers outputPort: Port = worker.control
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class LeaderStatechartIdleReachable : GammaVerificationCase {
+    contains system: System redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.leader.Main.Idle
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class LeaderStatechartOperationalReachable : GammaVerificationCase {
+    contains system: System redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.leader.Main.Operational
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class LeaderStatechartStoppedReachable : GammaVerificationCase {
+    contains system: System redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.leader.Main.Stopped
+    }
+}
+@VerificationCase(VerificationResult::SAFE)
+class LeaderStatechartUnreachable : GammaVerificationCase {
+    contains system: System redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.leader.Main.Unreachable
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class WorkerStatechartIdleReachable : GammaVerificationCase {
+    contains system: System redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.worker.Main.Idle
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class WorkerStatechartOperationalReachable : GammaVerificationCase {
+    contains system: System redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.worker.Main.Operational
+    }
+}
+@VerificationCase(VerificationResult::UNSAFE)
+class WorkerStatechartStoppedReachable : GammaVerificationCase {
+    contains system: System redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.worker.Main.Stopped
+    }
+}
+@VerificationCase(VerificationResult::SAFE)
+class WorkerStatechartUnrachable : GammaVerificationCase {
+    contains system: System redefines component
+    redefine contains propertyExpression: IsStateActiveExpression {
+        redefine refers state: State = system.worker.Main.Unreachable
+    }
+}

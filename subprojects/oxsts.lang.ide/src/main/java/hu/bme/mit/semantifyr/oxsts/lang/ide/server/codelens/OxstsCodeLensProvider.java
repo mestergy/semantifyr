@@ -8,14 +8,11 @@ package hu.bme.mit.semantifyr.oxsts.lang.ide.server.codelens;
 
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
-import hu.bme.mit.semantifyr.oxsts.lang.ide.server.commands.CompileInlinedOxstsCommandHandler;
-import hu.bme.mit.semantifyr.oxsts.lang.ide.server.commands.InlineOxstsCommandHandler;
-import hu.bme.mit.semantifyr.oxsts.lang.ide.server.commands.VerifyOxstsCommandHandler;
-import hu.bme.mit.semantifyr.oxsts.lang.semantics.AnnotationHandler;
-import hu.bme.mit.semantifyr.oxsts.model.oxsts.ClassDeclaration;
-import hu.bme.mit.semantifyr.oxsts.model.oxsts.InlinedOxsts;
-import hu.bme.mit.semantifyr.oxsts.model.oxsts.OxstsModelPackage;
+import hu.bme.mit.semantifyr.oxsts.lang.ide.server.commands.*;
+import hu.bme.mit.semantifyr.oxsts.lang.library.builtin.BuiltinAnnotationHandler;
+import hu.bme.mit.semantifyr.oxsts.model.oxsts.*;
 import org.eclipse.lsp4j.*;
+import org.eclipse.xtext.EcoreUtil2;
 import org.eclipse.xtext.ide.server.Document;
 import org.eclipse.xtext.ide.server.codelens.ICodeLensResolver;
 import org.eclipse.xtext.ide.server.codelens.ICodeLensService;
@@ -33,13 +30,13 @@ public class OxstsCodeLensProvider implements ICodeLensResolver, ICodeLensServic
     private InlineOxstsCommandHandler inlineOxstsCommandHandler;
 
     @Inject
-    private VerifyOxstsCommandHandler verifyOxstsCommandHandler;
-
-    @Inject
     private CompileInlinedOxstsCommandHandler compileInlinedOxstsCommandHandler;
 
     @Inject
-    private AnnotationHandler annotationHandler;
+    private NavigateToRedefinedCommandHandler navigateToRedefinedCommandHandler;
+
+    @Inject
+    private BuiltinAnnotationHandler annotationHandler;
 
     @Override
     public CodeLens resolveCodeLens(Document document, XtextResource resource, CodeLens codeLens, CancelIndicator indicator) {
@@ -54,24 +51,6 @@ public class OxstsCodeLensProvider implements ICodeLensResolver, ICodeLensServic
 
         var rootElement = resource.getContents().getFirst();
 
-        if (rootElement instanceof OxstsModelPackage oxstsPackage) {
-
-            var lenses = new ArrayList<CodeLens>();
-
-            for (var declaration : oxstsPackage.getDeclarations()) {
-                if (!(declaration instanceof ClassDeclaration classDeclaration)) {
-                    continue;
-                }
-
-                if (annotationHandler.isVerificationCase(classDeclaration)) {
-                    lenses.add(createCompileLense(classDeclaration));
-                    lenses.add(createVerifyLense(classDeclaration));
-                }
-            }
-
-            return lenses;
-        }
-
         if (rootElement instanceof InlinedOxsts inlinedOxsts) {
             var codeLens = new CodeLens();
             var command = new Command(compileInlinedOxstsCommandHandler.getTitle(), compileInlinedOxstsCommandHandler.getId(), compileInlinedOxstsCommandHandler.serializeArguments(inlinedOxsts));
@@ -82,12 +61,27 @@ public class OxstsCodeLensProvider implements ICodeLensResolver, ICodeLensServic
             return List.of(codeLens);
         }
 
-        return List.of();
+        var lenses = new ArrayList<CodeLens>();
+
+        EcoreUtil2.getAllProperContents(resource, false).forEachRemaining(element -> {
+            if (element instanceof ClassDeclaration classDeclaration) {
+                if (annotationHandler.isVerificationCase(classDeclaration)) {
+                    lenses.add(createCompileLense(classDeclaration));
+                    lenses.add(createCompileLenseSerializeSteps(classDeclaration));
+                }
+            } else if (element instanceof RedefinableDeclaration redefinableDeclaration) {
+                if (redefinableDeclaration.isRedefine() || redefinableDeclaration.getRedefined() != null) {
+                    lenses.add(createNavigateToRedefinedLense(redefinableDeclaration));
+                }
+            }
+        });
+
+        return lenses;
     }
 
     private CodeLens createCompileLense(ClassDeclaration classDeclaration) {
         var codeLens = new CodeLens();
-        var command = new Command(inlineOxstsCommandHandler.getTitle(), inlineOxstsCommandHandler.getId(), inlineOxstsCommandHandler.serializeArguments(classDeclaration));
+        var command = new Command(inlineOxstsCommandHandler.getTitle(), inlineOxstsCommandHandler.getId(), inlineOxstsCommandHandler.serializeArguments(new InlineCommandArguments(classDeclaration, false)));
         codeLens.setCommand(command);
         var classNode = NodeModelUtils.getNode(classDeclaration);
         var start = new Position(classNode.getStartLine() - 1, 0);
@@ -95,11 +89,21 @@ public class OxstsCodeLensProvider implements ICodeLensResolver, ICodeLensServic
         return codeLens;
     }
 
-    private CodeLens createVerifyLense(ClassDeclaration classDeclaration) {
+    private CodeLens createCompileLenseSerializeSteps(ClassDeclaration classDeclaration) {
         var codeLens = new CodeLens();
-        var command = new Command(verifyOxstsCommandHandler.getTitle(), verifyOxstsCommandHandler.getId(), verifyOxstsCommandHandler.serializeArguments(classDeclaration));
+        var command = new Command(inlineOxstsCommandHandler.getTitle() + " (with steps)", inlineOxstsCommandHandler.getId(), inlineOxstsCommandHandler.serializeArguments(new InlineCommandArguments(classDeclaration, true)));
         codeLens.setCommand(command);
         var classNode = NodeModelUtils.getNode(classDeclaration);
+        var start = new Position(classNode.getStartLine() - 1, 0);
+        codeLens.setRange(new Range(start, start));
+        return codeLens;
+    }
+
+    private CodeLens createNavigateToRedefinedLense(RedefinableDeclaration redefinableDeclaration) {
+        var codeLens = new CodeLens();
+        var command = new Command(navigateToRedefinedCommandHandler.getTitle(), navigateToRedefinedCommandHandler.getId(), navigateToRedefinedCommandHandler.serializeArguments(redefinableDeclaration));
+        codeLens.setCommand(command);
+        var classNode = NodeModelUtils.getNode(redefinableDeclaration);
         var start = new Position(classNode.getStartLine() - 1, 0);
         codeLens.setRange(new Range(start, start));
         return codeLens;

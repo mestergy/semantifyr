@@ -18,22 +18,20 @@ public class CommandProgressContext implements ProgressContext {
 
     private static final Random random = new Random();
 
-    private final CancelIndicator cancelIndicator;
     private final WorkManager workManager;
+    private final CancelIndicator cancelIndicator;
     private final Either<String, Integer> token = Either.forRight(random.nextInt());
 
-    public CommandProgressContext(CancelIndicator cancelIndicator, WorkManager workManager) {
-        this.cancelIndicator = cancelIndicator;
+    public CommandProgressContext(WorkManager workManager, CancelIndicator cancelIndicator) {
         this.workManager = workManager;
+        this.cancelIndicator = cancelIndicator;
     }
 
     @Override
     public void checkIsCancelled() {
-//        if (cancelIndicator.isCanceled()) {
-//            end("The command has been cancelled!");
-//            throw new CancellationException("This command has been cancelled!");
-//        }
-
+        if (cancelIndicator.isCanceled()) {
+            throw new CancellationException();
+        }
         workManager.checkCanceled(token);
     }
 
@@ -41,13 +39,18 @@ public class CommandProgressContext implements ProgressContext {
         workManager.beginWork(token, title, message);
     }
 
-    public void end(String message) {
-        workManager.endWork(token, message);
+    public void end() {
+        workManager.endWork(token);
     }
 
     @Override
     public void reportProgress(String message, int percentage) {
         workManager.reportProgressOnWork(token, message, percentage);
+    }
+
+    @Override
+    public void reportProgress(String message) {
+        workManager.reportProgressOnWork(token, message);
     }
 
 }

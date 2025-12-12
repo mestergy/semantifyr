@@ -1,0 +1,450 @@
+Index: subprojects/frontends/gamma/gamma-cli/TestModels/Simple/Simple.gamma
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>/*\r\n * SPDX-FileCopyrightText: 2025 The Semantifyr Authors\r\n *\r\n * SPDX-License-Identifier: EPL-2.0\r\n */\r\n\r\npackage Simple\r\n\r\ninterface Control {\r\n    out event start\r\n    out event stop\r\n}\r\n\r\nstatechart LeaderStatechart [\r\n    port control : requires Control,\r\n    port workerControl : provides Control\r\n] {\r\n    region Main {\r\n        state Idle\r\n        state Operational\r\n        state Stopped\r\n        state Unreachable\r\n\r\n        entry transition to Idle\r\n        transition Idle to Operational when event control.start / raise workerControl.start;\r\n        transition Operational to Stopped when event control.stop / raise workerControl.stop;\r\n    }\r\n}\r\n\r\nstatechart WorkerStatechart [\r\n    port control : requires Control\r\n] {\r\n    region Main {\r\n        state Idle\r\n        state Operational\r\n        state Stopped\r\n        state Unreachable\r\n\r\n        entry transition to Idle\r\n        transition Idle to Operational when event control.start\r\n        transition Operational to Stopped when event control.stop\r\n    }\r\n}\r\n\r\nsync component System[\r\n    port control : requires Control\r\n] {\r\n    component leader : LeaderStatechart\r\n    component worker : WorkerStatechart\r\n\r\n    bind control -> leader.control\r\n    channel [ leader.workerControl ] -> [ worker.control ]\r\n} \r\n\r\n@Reachable\r\nverification case WorkerStatechartIdleReachable {\r\n    component system : System\r\n\r\n    invariant { state system.worker.Main.Idle }\r\n}\r\n\r\n@Reachable\r\nverification case WorkerStatechartOperationalReachable {\r\n    component system : System\r\n\r\n    invariant { state system.worker.Main.Operational }\r\n}\r\n\r\n@Reachable\r\nverification case LeaderStatechartIdleReachable {\r\n    component system : System\r\n\r\n    invariant { state system.leader.Main.Idle }\r\n}\r\n\r\n@Reachable\r\nverification case LeaderStatechartOperationalReachable {\r\n    component system : System\r\n\r\n    invariant { state system.leader.Main.Operational }\r\n}\r\n\r\n@Unreachable\r\nverification case LeaderStatechartUnreachable {\r\n    component system : System\r\n\r\n    invariant { state system.leader.Main.Unreachable }\r\n}\r\n\r\n@Unreachable\r\nverification case LeaderStatechartUnrachable {\r\n    component system : System\r\n\r\n    invariant { state system.leader.Main.Unreachable }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/subprojects/frontends/gamma/gamma-cli/TestModels/Simple/Simple.gamma b/subprojects/frontends/gamma/gamma-cli/TestModels/Simple/Simple.gamma
+--- a/subprojects/frontends/gamma/gamma-cli/TestModels/Simple/Simple.gamma	(revision bf0a1f13e03f62eeeb1583179c78debb60161993)
++++ b/subprojects/frontends/gamma/gamma-cli/TestModels/Simple/Simple.gamma	(date 1761096749699)
+@@ -6,90 +6,163 @@
+ 
+ package Simple
+ 
+-interface Control {
+-    out event start
+-    out event stop
+-}
+ 
+ statechart LeaderStatechart [
+-    port control : requires Control,
+-    port workerControl : provides Control
++    in event fire
++    in event stop
++    out event start
+ ] {
+     region Main {
+         state Idle
+         state Operational
+         state Stopped
+-        state Unreachable
+ 
+         entry transition to Idle
+-        transition Idle to Operational when event control.start / raise workerControl.start;
+-        transition Operational to Stopped when event control.stop / raise workerControl.stop;
++        transition Idle to Operational when event fire / raise start
++        transition Operational to Stopped when event stop
+     }
+ }
+ 
+ statechart WorkerStatechart [
+-    port control : requires Control
++    in event start
++    in event stop
+ ] {
+     region Main {
+         state Idle
+         state Operational
+         state Stopped
+-        state Unreachable
+ 
+         entry transition to Idle
+-        transition Idle to Operational when event control.start
+-        transition Operational to Stopped when event control.stop
++        transition Idle to Operational when event start
++        transition Operational to Stopped when event stop
+     }
+ }
+ 
+-sync component System[
+-    port control : requires Control
++sync component System [
++    in event fire
++    in event stop
+ ] {
+     component leader : LeaderStatechart
+     component worker : WorkerStatechart
+ 
+-    bind control -> leader.control
+-    channel [ leader.workerControl ] -> [ worker.control ]
+-} 
++    channel fire to leader.fire
++    channel stop to leader.stop
++    channel stop to worker.stop
++    channel leader.start to worker.start
++}
+ 
+-@Reachable
+ verification case WorkerStatechartIdleReachable {
++    expect reachable
+     component system : System
+ 
+-    invariant { state system.worker.Main.Idle }
++    expression { state system.worker.Main.Idle }
+ }
+ 
+-@Reachable
+ verification case WorkerStatechartOperationalReachable {
++    expect reachable
+     component system : System
+ 
+-    invariant { state system.worker.Main.Operational }
++    expression { state system.worker.Main.Operational }
+ }
+ 
+-@Reachable
+ verification case LeaderStatechartIdleReachable {
++    expect reachable
+     component system : System
+ 
+-    invariant { state system.leader.Main.Idle }
++    expression { state system.leader.Main.Idle }
+ }
+ 
+-@Reachable
+ verification case LeaderStatechartOperationalReachable {
++    expect reachable
++    component system : System
++
++    expression { state system.leader.Main.Operational }
++}
++
++verification case SystemInitialIdle {
++    expect reachable
+     component system : System
+ 
+-    invariant { state system.leader.Main.Operational }
++    expression {
++        state system.leader.Main.Idle and
++        state system.worker.Man.Idle
++    }
++}
++
++verification case SystemOperationalAfterFire {
++    expect reachablecomponent system : System
++
++    //eseménysorozat, hogy leader fire
++
++    expression {
++        state system.leader.Main.Operational and
++        state system.worker.Main.Operational
++    }
+ }
+ 
+-@Unreachable
+-verification case LeaderStatechartUnreachable {
++verification case WorkerWithoutFire {
++    expect unreachable
+     component system : System
+ 
+-    invariant { state system.leader.Main.Unreachable }
++    expression {
++        state system.worker.Main.Operational
++    }
+ }
+ 
+-@Unreachable
+-verification case LeaderStatechartUnrachable {
++verification case WorkerWithoutStop {
++    expect unreachable
+     component system : System
+ 
+-    invariant { state system.leader.Main.Unreachable }
++    //eseménysorozat, hogy volt egy leader fire
++
++    expression {
++        state system.leader.Main.Stopped
++    }
+ }
++
++verification case SystemRestart {
++    expect unreachable
++    component system : System
++
++    //eseménysorozat, hogy volt egy leader fire, stop, fire
++
++    expression {
++        state system.leader.Main.Operational and
++        state system.leader.Main.Operational
++    }
++}
++
++verification case SystemNotSynchronized {
++    expect unreachable
++    component system : System
++
++    expression {
++        (state system.leader.Main.Operational and state system.worker.Main.Idle) or
++        (state system.leader.Main.Idle and state system.worker.Main.Operational)
++
++    }
++}
++
++verification case LeaderWorkerStopped {
++    expect reachable
++    component system : System
++
++    //ide nem biztos, hogy kell fire stop
++
++    expression {
++        state system.leader.Main.Stopped and
++        state system.worker.Main.Stopped
++    }
++}
++
++verification case FireIsPossible {
++    expect reachable
++    component system : System
++
++    //fire után is
++
++    expression {
++        state system.leader.Main.Operational
++    }
++}
++
+Index: subprojects/semantics/src/main/kotlin/reader/SemantifyrLoader.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>/*\r\n * SPDX-FileCopyrightText: 2023-2025 The Semantifyr Authors\r\n *\r\n * SPDX-License-Identifier: EPL-2.0\r\n */\r\n\r\npackage hu.bme.mit.semantifyr.semantics.loading\r\n\r\nimport com.google.inject.Inject\r\nimport com.google.inject.Provider\r\nimport hu.bme.mit.semantifyr.oxsts.lang.library.LibraryAdapterFinder\r\nimport hu.bme.mit.semantifyr.oxsts.model.oxsts.ClassDeclaration\r\nimport hu.bme.mit.semantifyr.oxsts.model.oxsts.OxstsModelPackage\r\nimport hu.bme.mit.semantifyr.semantics.utils.error\r\nimport hu.bme.mit.semantifyr.semantics.utils.info\r\nimport hu.bme.mit.semantifyr.semantics.utils.loggerFactory\r\nimport hu.bme.mit.semantifyr.semantics.utils.warn\r\nimport org.eclipse.emf.common.util.URI\r\nimport org.eclipse.emf.ecore.resource.Resource\r\nimport org.eclipse.emf.ecore.resource.ResourceSet\r\nimport org.eclipse.xtext.EcoreUtil2\r\nimport org.eclipse.xtext.diagnostics.Severity\r\nimport org.eclipse.xtext.resource.IResourceFactory\r\nimport org.eclipse.xtext.resource.XtextResourceSet\r\nimport org.eclipse.xtext.util.CancelIndicator\r\nimport org.eclipse.xtext.validation.CheckMode\r\nimport org.eclipse.xtext.validation.IResourceValidator\r\nimport java.nio.file.Path\r\nimport kotlin.io.path.absolutePathString\r\n\r\nclass SemantifyrModelContext(\r\n    val resourceSet: ResourceSet,\r\n    val resources: List<Resource>\r\n) {\r\n    fun streamClasses(): Sequence<ClassDeclaration> {\r\n        return resources.asSequence().mapNotNull {\r\n            it.contents.first() as? OxstsModelPackage\r\n        }.flatMap {\r\n            it.declarations\r\n        }.filterIsInstance(ClassDeclaration::class.java)\r\n    }\r\n}\r\n\r\nclass SemantifyrLoader {\r\n\r\n    private val logger by loggerFactory()\r\n\r\n    @Inject\r\n    private lateinit var resourceSetProvider: Provider<XtextResourceSet>\r\n\r\n    @Inject\r\n    private lateinit var resourceFactory: IResourceFactory\r\n\r\n    @Inject\r\n    private lateinit var resourceValidator: IResourceValidator\r\n\r\n    @Inject\r\n    private lateinit var libraryAdapterFinder: LibraryAdapterFinder\r\n\r\n    private val extraPaths = mutableListOf<Path>()\r\n\r\n    private fun createResourceSet(): XtextResourceSet {\r\n        val resourceSet = resourceSetProvider.get()\r\n        val libraryAdapter = libraryAdapterFinder.getOrInstall(resourceSet)\r\n        libraryAdapter.setAdditionalPaths(extraPaths)\r\n        return resourceSet\r\n    }\r\n\r\n    private fun loadFile(resourceSet: ResourceSet, path: Path): Resource {\r\n        logger.info { \"Reading file: $path\" }\r\n        val resource = resourceFactory.createResource(URI.createFileURI(path.absolutePathString()))\r\n        resource.load(mapOf<Any, Any>())\r\n        resourceSet.resources += resource\r\n        return resource\r\n    }\r\n\r\n    fun extraPaths(libraryPaths: List<Path>) {\r\n        extraPaths.addAll(libraryPaths)\r\n    }\r\n\r\n    fun extraPath(libraryPath: Path) {\r\n        extraPaths.add(libraryPath)\r\n    }\r\n\r\n    fun loadStandaloneModelContext(model: Path): SemantifyrModelContext {\r\n        val resourceSet = createResourceSet()\r\n        val resource = loadFile(resourceSet, model)\r\n        resolveAndValidate(resourceSet)\r\n        return SemantifyrModelContext(\r\n            resourceSet,\r\n            listOf(resource)\r\n        )\r\n    }\r\n\r\n    fun loadStandaloneModel(model: Path): Resource {\r\n        val resourceSet = createResourceSet()\r\n        val resource = loadFile(resourceSet, model)\r\n        resolveAndValidate(resourceSet)\r\n        return resource\r\n    }\r\n\r\n    private fun resolveAndValidate(resourceSet: ResourceSet) {\r\n        libraryAdapterFinder.getOrInstall(resourceSet).loadLibraryResources()\r\n        EcoreUtil2.resolveAll(resourceSet)\r\n        for (resource in resourceSet.resources) {\r\n            validateResource(resource)\r\n        }\r\n    }\r\n\r\n    fun validateResource(resource: Resource) {\r\n        val issues = resourceValidator.validate(resource, CheckMode.ALL, CancelIndicator.NullImpl)\r\n\r\n        if (resource.errors.any()) {\r\n            logger.error { \"Errors found in file (${resource.uri.toFileString()})\" }\r\n\r\n            for (error in resource.errors) {\r\n                logger.error(error.message)\r\n            }\r\n\r\n            error(\"Errors found in file (${resource.uri.toFileString()})}\")\r\n        }\r\n        if (resource.warnings.any()) {\r\n            logger.warn { \"Warnings found in file (${resource.uri.toFileString()})\" }\r\n\r\n            for (warning in resource.warnings) {\r\n                logger.warn(warning.message)\r\n            }\r\n        }\r\n        if (issues.any()) {\r\n            logger.info { \"Issues found in file (${resource.uri.toFileString()})\" }\r\n\r\n            for (issue in issues) {\r\n                when (issue.severity) {\r\n                    Severity.INFO -> {\r\n                        logger.info { \"${issue.uriToProblem.toFileString()}[${issue.lineNumber}:${issue.column}] ${issue.message}\" }\r\n                    }\r\n\r\n                    Severity.WARNING -> {\r\n                        logger.warn { \"${issue.uriToProblem.toFileString()}[${issue.lineNumber}:${issue.column}] ${issue.message}\" }\r\n                    }\r\n\r\n                    Severity.ERROR -> {\r\n                        logger.error { \"${issue.uriToProblem.toFileString()}[${issue.lineNumber}:${issue.column}] ${issue.message}\" }\r\n                    }\r\n\r\n                    else -> {}\r\n                }\r\n            }\r\n\r\n            if (issues.any { it.severity == Severity.ERROR || it.severity == Severity.WARNING }) {\r\n                error(\"Issues found in file!\")\r\n            }\r\n        }\r\n    }\r\n\r\n//    fun loadDirectoryModel(directory: Path): List<Resource> {\r\n//        val file = directory.toFile()\r\n//        val resourceSet = createResourceSet()\r\n//    }\r\n\r\n//    fun readDirectory(modelDirectory: String) {\r\n//        logger.info { \"Reading library files from $libraryDirectory\" }\r\n//\r\n//        val libraryFiles = File(libraryDirectory).walkFiles().filter {\r\n//            it.extension == \"oxsts\"\r\n//        }\r\n//\r\n//        for (file in libraryFiles) {\r\n//            readFile(file)\r\n//        }\r\n//\r\n//        logger.info { \"Reading model files from $modelDirectory\" }\r\n//\r\n//        val modelFiles = File(modelDirectory).walkFiles().filter {\r\n//            it.extension == \"oxsts\"\r\n//        }\r\n//\r\n//        for (file in modelFiles) {\r\n//            userResources += readFile(file)\r\n//        }\r\n//\r\n//        validateAndLoadResourceSet(resourceSet)\r\n//    }\r\n//\r\n//    fun readModel(modelPath: String) {\r\n//        logger.info { \"Reading library files from $libraryDirectory\" }\r\n//\r\n//        val modelFile = File(modelPath)\r\n//        val modelAbsolutePath = modelFile.absolutePath\r\n//\r\n//        val libraryFiles = File(libraryDirectory).walkFiles().filter {\r\n//            it.extension == \"oxsts\"\r\n//        }.filterNot {\r\n//            it.absolutePath == modelAbsolutePath\r\n//        }\r\n//\r\n//        for (file in libraryFiles) {\r\n//            readFile(file)\r\n//        }\r\n//\r\n//        logger.info(\"Reading model file\")\r\n//\r\n//        userResources += readFile(modelFile)\r\n//\r\n//        validateAndLoadResourceSet(resourceSet)\r\n//    }\r\n\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/subprojects/semantics/src/main/kotlin/reader/SemantifyrLoader.kt b/subprojects/semantics/src/main/kotlin/reader/SemantifyrLoader.kt
+--- a/subprojects/semantics/src/main/kotlin/reader/SemantifyrLoader.kt	(revision bf0a1f13e03f62eeeb1583179c78debb60161993)
++++ b/subprojects/semantics/src/main/kotlin/reader/SemantifyrLoader.kt	(date 1760614117365)
+@@ -62,7 +62,6 @@
+     private fun createResourceSet(): XtextResourceSet {
+         val resourceSet = resourceSetProvider.get()
+         val libraryAdapter = libraryAdapterFinder.getOrInstall(resourceSet)
+-        libraryAdapter.setAdditionalPaths(extraPaths)
+         return resourceSet
+     }
+ 
+@@ -100,7 +99,6 @@
+     }
+ 
+     private fun resolveAndValidate(resourceSet: ResourceSet) {
+-        libraryAdapterFinder.getOrInstall(resourceSet).loadLibraryResources()
+         EcoreUtil2.resolveAll(resourceSet)
+         for (resource in resourceSet.resources) {
+             validateResource(resource)
+Index: subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/ResourceBasedOxstsLibrary.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>/*\r\n * SPDX-FileCopyrightText: 2025 The Semantifyr Authors\r\n *\r\n * SPDX-License-Identifier: EPL-2.0\r\n */\r\n\r\npackage hu.bme.mit.semantifyr.oxsts.lang.library;\r\n\r\nimport org.eclipse.emf.ecore.resource.ResourceSet;\r\n\r\nimport java.io.File;\r\nimport java.io.IOException;\r\nimport java.nio.file.Files;\r\nimport java.nio.file.Path;\r\nimport java.util.Comparator;\r\n\r\npublic abstract class ResourceBasedOxstsLibrary extends PathBasedOxstsLibrary {\r\n\r\n    public ResourceBasedOxstsLibrary(Path libraryPath) {\r\n        super(libraryPath);\r\n    }\r\n\r\n    public void prepareLoading() {\r\n        // TODO: should be smarter in the future, should use some kind of versioning\r\n        try (var files = Files.walk(libraryPath)) {\r\n            files.sorted(Comparator.reverseOrder())\r\n                .map(Path::toFile)\r\n                .forEach(File::delete);\r\n        } catch (IOException e) {\r\n            throw new RuntimeException(e);\r\n        }\r\n\r\n        saveResources();\r\n    }\r\n\r\n    @Override\r\n    public void loadLibrary(ResourceSet resourceSet) {\r\n        prepareLoading();\r\n\r\n        super.loadLibrary(resourceSet);\r\n    }\r\n\r\n    protected abstract void saveResources();\r\n    protected abstract ClassLoader getClassLoader();\r\n\r\n    protected void saveResource(String resourceKey, Path subPath) {\r\n        try (var stream = getClassLoader().getResourceAsStream(resourceKey)) {\r\n            if (stream == null) {\r\n                throw new IllegalArgumentException(\"Resource does not exist!\");\r\n            }\r\n            var filePath = libraryPath.resolve(subPath);\r\n            filePath.toFile().getParentFile().mkdirs();\r\n            Files.copy(stream, filePath);\r\n        } catch (IOException e) {\r\n            throw new RuntimeException(e);\r\n        }\r\n    }\r\n\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/ResourceBasedOxstsLibrary.java b/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/ResourceBasedOxstsLibrary.java
+--- a/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/ResourceBasedOxstsLibrary.java	(revision bf0a1f13e03f62eeeb1583179c78debb60161993)
++++ b/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/ResourceBasedOxstsLibrary.java	(date 1761826482666)
+@@ -22,12 +22,14 @@
+ 
+     public void prepareLoading() {
+         // TODO: should be smarter in the future, should use some kind of versioning
+-        try (var files = Files.walk(libraryPath)) {
+-            files.sorted(Comparator.reverseOrder())
+-                .map(Path::toFile)
+-                .forEach(File::delete);
+-        } catch (IOException e) {
+-            throw new RuntimeException(e);
++        if (Files.exists(libraryPath)) {
++            try (var files = Files.walk(libraryPath)) {
++                files.sorted(Comparator.reverseOrder())
++                        .map(Path::toFile)
++                        .forEach(File::delete);
++            } catch (IOException e) {
++                throw new RuntimeException(e);
++            }
+         }
+ 
+         saveResources();
+Index: subprojects/backends/theta/xsts-verifier/src/main/kotlin/execution/ThetaExecutor.kt
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>/*\r\n * SPDX-FileCopyrightText: 2023-2025 The Semantifyr Authors\r\n *\r\n * SPDX-License-Identifier: EPL-2.0\r\n */\r\n\r\npackage hu.bme.mit.semantifyr.backends.theta.verification.execution\r\n\r\nimport com.github.dockerjava.api.command.CreateContainerResponse\r\nimport com.github.dockerjava.api.model.Bind\r\nimport com.github.dockerjava.api.model.HostConfig\r\nimport com.github.dockerjava.api.model.Volume\r\nimport com.github.dockerjava.api.model.WaitResponse\r\nimport com.github.dockerjava.core.DefaultDockerClientConfig\r\nimport com.github.dockerjava.core.DockerClientImpl\r\nimport com.github.dockerjava.httpclient5.ApacheDockerHttpClient\r\nimport hu.bme.mit.semantifyr.semantics.transformation.ProgressContext\r\nimport kotlinx.coroutines.CancellationException\r\nimport kotlinx.coroutines.CoroutineScope\r\nimport kotlinx.coroutines.Deferred\r\nimport kotlinx.coroutines.Dispatchers\r\nimport kotlinx.coroutines.NonCancellable\r\nimport kotlinx.coroutines.TimeoutCancellationException\r\nimport kotlinx.coroutines.async\r\nimport kotlinx.coroutines.cancel\r\nimport kotlinx.coroutines.cancelAndJoin\r\nimport kotlinx.coroutines.delay\r\nimport kotlinx.coroutines.runBlocking\r\nimport kotlinx.coroutines.supervisorScope\r\nimport kotlinx.coroutines.withContext\r\nimport kotlinx.coroutines.withTimeout\r\nimport java.io.File\r\nimport java.nio.file.Files\r\nimport java.nio.file.Path\r\nimport java.nio.file.Paths\r\nimport java.util.concurrent.TimeUnit\r\nimport kotlin.io.path.absolute\r\nimport kotlin.time.toDuration\r\nimport kotlin.time.toDurationUnit\r\n\r\nclass ThetaRuntimeDetails(\r\n    val workingDirectory: String,\r\n    val name: String,\r\n    val id: Int,\r\n) {\r\n    val modelFileName = \"$name.xsts\"\r\n    val cexFileName = \"out.cex\"\r\n    val logFileName = \"theta.out\"\r\n    val errFileName = \"theta.err\"\r\n\r\n    val modelPath = modelFileName\r\n    val artifactsPath = \"verification${File.separator}artifacts$id\"\r\n    val cexPath = \"$artifactsPath${File.separator}$cexFileName\"\r\n    val logPath = \"$artifactsPath${File.separator}$logFileName\"\r\n    val errPath = \"$artifactsPath${File.separator}$errFileName\"\r\n\r\n    val isUnsafe: Boolean by lazy {\r\n        Files.exists(Paths.get(workingDirectory, cexPath))\r\n    }\r\n    val isSafe: Boolean\r\n        get() = !isUnsafe\r\n}\r\n\r\nclass DockerBasedThetaExecutor(\r\n    val version: String,\r\n    val timeout: Long = 3,\r\n    val timeUnit: TimeUnit = TimeUnit.MINUTES\r\n) {\r\n\r\n    private val config = DefaultDockerClientConfig.createDefaultConfigBuilder().build()\r\n    private val httpClient = ApacheDockerHttpClient.Builder()\r\n        .dockerHost(config.dockerHost)\r\n        .sslConfig(config.sslConfig).build()\r\n    private val dockerClient = DockerClientImpl.getInstance(config, httpClient);\r\n\r\n    fun initialize() {\r\n        dockerClient.pullImageCmd(\"ftsrg/theta-xsts-cli\").withTag(version).start().awaitCompletion()\r\n    }\r\n\r\n    suspend fun runTheta(\r\n        workingDirectory: String,\r\n        name: String,\r\n        parameter: String,\r\n        id: Int,\r\n    ): ThetaRuntimeDetails {\r\n        val thetaRuntimeDetails = ThetaRuntimeDetails(workingDirectory, name, id)\r\n\r\n        val artifactsDir = File(thetaRuntimeDetails.workingDirectory, thetaRuntimeDetails.artifactsPath)\r\n        artifactsDir.deleteRecursively()\r\n        artifactsDir.mkdirs()\r\n\r\n        val container = createContainer(thetaRuntimeDetails, parameter)\r\n\r\n        dockerClient.startContainerCmd(container.id).exec()\r\n\r\n        val result = try {\r\n            withTimeout(timeout.toDuration(timeUnit.toDurationUnit())) {\r\n                runAsync<WaitResponse>(Dispatchers.IO) {\r\n                    dockerClient.waitContainerCmd(container.id).exec(it)\r\n                }\r\n            }\r\n        } catch (e: TimeoutCancellationException) {\r\n            throw e\r\n        } catch (e: CancellationException) {\r\n            throw e\r\n        } finally {\r\n            withContext(NonCancellable) {\r\n                saveContainerLogs(thetaRuntimeDetails, container)\r\n\r\n                dockerClient.removeContainerCmd(container.id).withForce(true).exec()\r\n            }\r\n        }\r\n\r\n        if (result.statusCode != 0) {\r\n            throw IllegalStateException(\"Theta execution failed with code ${result.statusCode}. See $thetaRuntimeDetails\")\r\n        }\r\n\r\n        return thetaRuntimeDetails\r\n    }\r\n\r\n    private suspend fun saveContainerLogs(\r\n        thetaRuntimeDetails: ThetaRuntimeDetails,\r\n        container: CreateContainerResponse\r\n    ) {\r\n        try {\r\n            val logFile = File(thetaRuntimeDetails.logPath)\r\n            val errFile = File(thetaRuntimeDetails.errPath)\r\n\r\n            dockerClient.logContainerCmd(container.id)\r\n                .withStdOut(true)\r\n                .withStdErr(true)\r\n                .withTailAll()\r\n                .exec(StreamLoggerCallback(logFile.outputStream(), errFile.outputStream()))\r\n                .await()\r\n        } catch (t: Throwable) {\r\n            // NO-OP\r\n        }\r\n    }\r\n\r\n    private fun createContainer(\r\n        thetaRuntimeDetails: ThetaRuntimeDetails,\r\n        parameter: String\r\n    ): CreateContainerResponse {\r\n        val hostConfig = HostConfig.newHostConfig()\r\n            .withBinds(Bind(thetaRuntimeDetails.workingDirectory, Volume(\"/host\")))\r\n\r\n        val container = dockerClient.createContainerCmd(\"ftsrg/theta-xsts-cli:$version\")\r\n            .withCmd(\r\n                \"CEGAR\",\r\n                \"--model\", \"/host/${thetaRuntimeDetails.modelPath}\",\r\n                \"--cexfile\", \"/host/${thetaRuntimeDetails.cexPath}\",\r\n                *parameter.split(\" \").toTypedArray(),\r\n            )\r\n            .withHostConfig(hostConfig)\r\n            .exec()\r\n\r\n        return container\r\n    }\r\n\r\n}\r\n\r\nclass ThetaPortfolioExecutor(\r\n    version: String,\r\n    val parameters: List<String>,\r\n    timeout: Long = 3,\r\n    timeUnit: TimeUnit = TimeUnit.MINUTES\r\n) {\r\n\r\n    private val thetaExecutor = DockerBasedThetaExecutor(version, timeout, timeUnit)\r\n\r\n    fun initialize() {\r\n        thetaExecutor.initialize()\r\n    }\r\n\r\n    private suspend fun runWorkflow(workingDirectory: String, name: String) = supervisorScope {\r\n        val jobs = parameters.indices.map { index ->\r\n            async(Dispatchers.IO) {\r\n                thetaExecutor.runTheta(workingDirectory, name, parameters[index], index)\r\n            }\r\n        }\r\n\r\n        try {\r\n            jobs.awaitAny()\r\n        } finally {\r\n            jobs.forEach {\r\n                it.cancelAndJoin()\r\n            }\r\n        }\r\n    }\r\n\r\n    private fun CoroutineScope.startCancellationChecker(progressContext: ProgressContext): Deferred<Unit> {\r\n        return async {\r\n            while (true) {\r\n                try {\r\n                    progressContext.checkIsCancelled()\r\n                } catch (c: CancellationException) {\r\n                    this@startCancellationChecker.coroutineContext.cancel(c)\r\n                }\r\n                delay(100)\r\n            }\r\n        }\r\n    }\r\n\r\n    fun run(workingDirectory: String, name: String, progressContext: ProgressContext) = runBlocking {\r\n        val absoluteDirectory = Path.of(workingDirectory).absolute().toString()\r\n\r\n        val cancellationChecker = startCancellationChecker(progressContext)\r\n\r\n        val result = runWorkflow(absoluteDirectory, name)\r\n\r\n        cancellationChecker.cancel()\r\n\r\n        result\r\n    }\r\n\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/subprojects/backends/theta/xsts-verifier/src/main/kotlin/execution/ThetaExecutor.kt b/subprojects/backends/theta/xsts-verifier/src/main/kotlin/execution/ThetaExecutor.kt
+--- a/subprojects/backends/theta/xsts-verifier/src/main/kotlin/execution/ThetaExecutor.kt	(revision bf0a1f13e03f62eeeb1583179c78debb60161993)
++++ b/subprojects/backends/theta/xsts-verifier/src/main/kotlin/execution/ThetaExecutor.kt	(date 1760617008646)
+@@ -49,10 +49,10 @@
+     val errFileName = "theta.err"
+ 
+     val modelPath = modelFileName
+-    val artifactsPath = "verification${File.separator}artifacts$id"
+-    val cexPath = "$artifactsPath${File.separator}$cexFileName"
+-    val logPath = "$artifactsPath${File.separator}$logFileName"
+-    val errPath = "$artifactsPath${File.separator}$errFileName"
++    val artifactsPath = "verification/artifacts$id"
++    val cexPath = "$artifactsPath/$cexFileName"
++    val logPath = "$artifactsPath/$logFileName"
++    val errPath = "$artifactsPath/$errFileName"
+ 
+     val isUnsafe: Boolean by lazy {
+         Files.exists(Paths.get(workingDirectory, cexPath))
+@@ -123,8 +123,8 @@
+         container: CreateContainerResponse
+     ) {
+         try {
+-            val logFile = File(thetaRuntimeDetails.logPath)
+-            val errFile = File(thetaRuntimeDetails.errPath)
++            val logFile = File(thetaRuntimeDetails.workingDirectory, thetaRuntimeDetails.logPath)
++            val errFile = File(thetaRuntimeDetails.workingDirectory, thetaRuntimeDetails.errPath)
+ 
+             dockerClient.logContainerCmd(container.id)
+                 .withStdOut(true)
+Index: subprojects/frontends/gamma/gamma-cli/TestModels/Elements/Elements.gamma
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/subprojects/frontends/gamma/gamma-cli/TestModels/Elements/Elements.gamma b/subprojects/frontends/gamma/gamma-cli/TestModels/Elements/Elements.gamma
+new file mode 100644
+--- /dev/null	(date 1761096944662)
++++ b/subprojects/frontends/gamma/gamma-cli/TestModels/Elements/Elements.gamma	(date 1761096944662)
+@@ -0,0 +1,140 @@
++/*
++ * SPDX-FileCopyrightText: 2025 The Semantifyr Authors
++ *
++ * SPDX-License-Identifier: EPL-2.0
++ */
++
++package Elements
++
++statechart TwoStateNoTransition {
++    region Main {
++        state First
++        state Second
++
++        entry transition to First
++    }
++}
++
++verification case TwoStateNoTransition_FirstReachable {
++    expect reachable
++    component system : TwoStateNoTransition
++
++    expression {
++        state system.Main.First
++    }
++}
++
++verification case TwoStateNoTransition_SecondUnreachable {
++    expect unreachable
++    component system : TwoStateNoTransition
++
++    expression {
++        state system.Main.Second
++    }
++}
++
++statechart TwoStateOneTransition {
++    region Main {
++        state First
++        state Second
++
++        entry transition to First
++        transition First to Second
++    }
++}
++
++verification case OneTransition_FirstReachable {
++    expect reachable
++    component system : TwoStateOneTransition
++
++    expression {
++        state system.Main.First
++    }
++}
++
++verification case OneTransition_SecondReachable {
++    expect reachable
++    component system : TwoStateOneTransition
++
++    expression {
++        state system.Main.Second
++    }
++}
++
++statechart TwoStatesThreeTransitions [
++    in event go
++    in event force
++    in event timeout
++] {
++    region Main {
++        state First
++        state Second
++
++        entry transition to First
++
++        // Három lehetséges átmenet ugyanabból az állapotból
++        transition First to Second when event one
++        transition First to Second when event two
++        transition First to Second when event three
++    }
++}
++
++verification case ThreeTrans_FirstReachable {
++    expect reachable
++    component system : TwoStatesThreeTransitions
++
++    expression {
++        state system.Main.First
++    }
++}
++
++verification case ThreeTrans_SecondReachable {
++    expect reachable
++    component system : TwoStatesThreeTransitions
++
++    expression {
++        state system.Main.Second
++    }
++}
++
++statechart BasicStatechart [
++    in event start
++    in event stop
++
++] {
++    region MainRegion {
++        state First
++        state Second 
++        state Third
++
++        entry transition to First
++        transition First to Second when event start
++        transition Second to Third when event stop
++    }
++
++    region SideRegion {
++        state A
++        state B
++        state C
++
++        entry transition to A
++        transition A to B when event start
++        transition B to C when event stop
++    }
++}
++
++
++
++verification case BasicStartsInFirst {
++    expect reachable
++    component basic : BasicStatechart
++
++    expression { state basic.MainRegion.First }
++}
++
++verification case BasicSideRegionStartsInA {
++    expect reachable
++    component basic : BasicStatechart
++
++    expression { state basic.SideRegion.A }
++}
+\ No newline at end of file

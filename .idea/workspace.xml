@@ -1,0 +1,708 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="d09b41c4-e104-4c82-8554-860d1c19e2ef" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang.ide/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang.ide/src/main/java/hu/bme/mit/semantifyr/cex/lang/ide/CexIdeModule.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang.ide/src/main/java/hu/bme/mit/semantifyr/cex/lang/ide/CexIdeSetup.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/Cex.xtext" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/CexRuntimeModule.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/CexStandaloneSetup.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/GenerateCex.mwe2" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/formatting2/CexFormatter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/generator/CexGenerator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/scoping/CexScopeProvider.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/serializer/CexSemanticSequencer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/serializer/CexSyntacticSequencer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/validation/CexValidator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/TestModels/Elements/Elements.gamma" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/Library/Actions.oxsts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/Library/Components.oxsts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/Library/Events.oxsts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/Library/Expressions.oxsts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/Library/Ports.oxsts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/Library/Statecharts.oxsts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/Library/Triggers.oxsts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/Library/Variables.oxsts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/Library/Verification.oxsts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/TestModels/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/TestModels/Crossroads.gamma" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/TestModels/Simple.gamma" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/TestModels/Spacecraft.gamma" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/build.gradle.kts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/src/main/kotlin/GammaToOxstsSerializer.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/src/main/kotlin/reader/GammaReader.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/src/main/kotlin/serialization/EObjectNameProvider.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-semantics/src/main/kotlin/serialization/IndentationAwareStringWriter.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma.lang/src/main/java/hu/bme/mit/semantifyr/frontends/gamma/lang/scoping/EmptyGlobalScopeProvider.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma.lang/src/main/java/hu/bme/mit/semantifyr/frontends/gamma/lang/scoping/GammaLocalScopeProvider.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma.lang/src/main/java/hu/bme/mit/semantifyr/frontends/gamma/lang/scoping/TrimPrefixSelectable.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/client/NavigateToParams.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/client/OxstsLanguageClient.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/editor/quickfix/OxstsQuickFixProvider.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/OxstsWorkspaceManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/UriUtils.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/DiscoverVerificationCasesCommandHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/InlineCommandArguments.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/NavigateToRedefinedCommandHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/VerificationCaseRunResultDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/VerificationCaseSpecification.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/concurrent/CompletableFutureCancelIndicator.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/concurrent/SemantifyrRequestManager.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/concurrent/jobs/AbstractJob.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/concurrent/jobs/ReadJob.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/concurrent/jobs/WriteJob.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/conversion/IDValueConverter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/conversion/IdentifierValueConverter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/CompositeOxstsLibrary.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/LibraryResourceResolver.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/OxstsLibraryProvider.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/PathBasedOxstsLibrary.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/builtin/BuiltinAnnotationHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/builtin/BuiltinOxstsLibraryProvider.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/scoping/domain/DomainMemberCollection.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/scoping/domain/InheritanceAwareDomainMemberCollection.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/scoping/domain/MergedDomainMemberCollection.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/expression/EnumLiteralEvaluation.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/utils/NamedElementResolver.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/utils/ResourceUriProvider.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/test/java/hu/bme/mit/semantifyr/oxsts/lang/tests/SimpleOxstsParsingTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/test/java/hu/bme/mit/semantifyr/oxsts/lang/tests/naming/QualifiedNameConverterTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/testFixtures/java/hu/bme/mit/semantifyr/oxsts/lang/tests/InjectWithOxsts.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/testFixtures/java/hu/bme/mit/semantifyr/oxsts/lang/tests/utils/OxstsPackageParseHelper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/testFixtures/java/hu/bme/mit/semantifyr/oxsts/lang/tests/utils/OxstsPackageWrapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/InlinedOxstsModelCreator.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/OxstsClassInliner.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/injection/scope/CompilationScopeManager.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/inliner/OxstsCallInliner.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/metrics/MetricsCalculator.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/serializer/CompilationStateManager.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/subprojects/semantifyr-vscode/src/OxstsTestController.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.run/Compile SimpleMission LeaderOperational_Unsafe.run.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.run/Compile SimpleMission LeaderOperational_Unsafe.run.xml.license" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.run/Compile Spacecraft.gamma.run.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.run/Compile Spacecraft.gamma.run.xml.license" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.run/Run OXSTS LSP Server.run.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.run/Run OXSTS LSP Server.run.xml.license" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.run/Verify SimpleMission LeaderOperational_Unsafe.run.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.run/Verify SimpleMission LeaderOperational_Unsafe.run.xml.license" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.run/Verify Spacecraft.gamma Station_OperationReachable.run.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.run/Verify Spacecraft.gamma Station_OperationReachable.run.xml.license" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.run/Verify XSTS SimpleMission LeaderOperational_Unsafe.run.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.run/Verify XSTS SimpleMission LeaderOperational_Unsafe.run.xml.license" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/buildSrc/src/main/kotlin/hu/bme/mit/semantifyr/gradle/conventions/jvm.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/buildSrc/src/main/kotlin/hu/bme/mit/semantifyr/gradle/conventions/jvm.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gradle/libs.versions.toml" beforeDir="false" afterPath="$PROJECT_DIR$/gradle/libs.versions.toml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/backends/theta/xsts-verifier/src/main/kotlin/ThetaVerifier.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/backends/theta/xsts-verifier/src/main/kotlin/ThetaVerifier.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/backends/theta/xsts-verifier/src/main/kotlin/transformation/xsts/ChoiceElseRewriter.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/backends/theta/xsts.lang/src/main/java/hu/bme/mit/semantifyr/xsts/lang/formatting2/XstsFormatter.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/backends/theta/xsts.lang/src/main/java/hu/bme/mit/semantifyr/xsts/lang/formatting2/XstsFormatter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang.ide/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang.ide/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang.ide/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang.ide/src/main/java/hu/bme/mit/semantifyr/cex/lang/ide/CexIdeModule.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang.ide/src/main/java/hu/bme/mit/semantifyr/cex/lang/ide/CexIdeSetup.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang.ide/src/main/resources/plugin.properties" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang.ide/src/main/resources/plugin.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/backends/theta/cex.lang/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/Cex.xtext" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/CexRuntimeModule.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/CexStandaloneSetup.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/GenerateCex.mwe2" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/formatting2/CexFormatter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/generator/CexGenerator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/scoping/CexScopeProvider.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/serializer/CexSemanticSequencer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/serializer/CexSyntacticSequencer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/cex.lang/src/main/java/hu/bme/mit/semantifyr/cex/lang/validation/CexValidator.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/Library/Actions.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/Library/Components.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/Library/Events.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/Library/Expressions.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/Library/Statecharts.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/Library/Triggers.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/Library/Variables.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/Library/Verification.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/src/main/kotlin/commands/CompileCommand.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/src/main/kotlin/commands/CompileCommand.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/src/main/kotlin/commands/VerifyCommand.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/src/main/kotlin/reader/GammaReader.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/src/main/kotlin/serialization/GammaToOxstsSerializer.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/src/test/kotlin/SimpleTests.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/src/test/kotlin/SpacecraftTests.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli/src/test/kotlin/VerificationCaseTest.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-frontend/Library/Expressions.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-frontend/Library/Statecharts.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-frontend/Library/Variables.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-frontend/NoParRegionLibrary/Events.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma.lang/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma.lang/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma.lang/src/main/java/hu/bme/mit/semantifyr/frontends/gamma/lang/scoping/GammaScopeProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/frontends/gamma/gamma.lang/src/main/java/hu/bme/mit/semantifyr/frontends/gamma/lang/scoping/GammaScopeProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/OxstsIdeModule.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/OxstsIdeModule.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/OxstsIdeSetup.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/OxstsIdeSetup.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/OxstsLanguageServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/OxstsLanguageServer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/OxstsServerModule.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/OxstsServerModule.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/codelens/OxstsCodeLensProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/codelens/OxstsCodeLensProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/AbstractCommandHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/AbstractCommandHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/CommandProgressContext.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/CommandProgressContext.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/CompileInlinedOxstsCommandHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/CompileInlinedOxstsCommandHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/InlineOxstsCommandHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/InlineOxstsCommandHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/OxstsCommandService.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/OxstsCommandService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/VerifyOxstsCommandHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/commands/VerifyOxstsCommandHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/concurrent/DeferredRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/concurrent/PausableRequestManager.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/concurrent/WorkManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang.ide/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/ide/server/concurrent/WorkManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/OxstsRuntimeModule.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/OxstsRuntimeModule.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/formatting2/OxstsFormatter.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/formatting2/OxstsFormatter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/AdditionalLibrary.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/LibraryAdapter.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/LibraryAdapter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/OxstsLibrary.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/OxstsLibrary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/PathLibrary.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/ResourceSourcePathLibrary.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/ResourceBasedOxstsLibrary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/builtin/BuiltinLibrary.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/builtin/BuiltinLibrary.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/builtin/BuiltinLibraryUtils.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/builtin/BuiltinSymbolResolver.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/builtin/BuiltinSymbolResolver.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/library/internal/CompositeLibrary.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/scoping/OxstsGlobalScopeProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/scoping/OxstsGlobalScopeProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/scoping/OxstsLocalScopeProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/scoping/OxstsLocalScopeProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/scoping/OxstsScopeProvider.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/scoping/OxstsScopeProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/AnnotationHandler.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/InheritanceHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/InheritanceHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/OppositeHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/OppositeHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/RedefinitionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/RedefinitionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/SubsetHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/SubsetHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/expression/ConstantExpressionEvaluator.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/expression/ConstantExpressionEvaluator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/typesystem/domain/DeclarationHolder.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/scoping/domain/DeclarationHolder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/typesystem/domain/DomainMemberCalculator.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/scoping/domain/DomainMemberCollectionProvider.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/typesystem/domain/DomainMemberCollection.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/semantics/typesystem/domain/DomainMemberSelectable.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/scoping/domain/DomainMemberSelectable.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/utils/OxstsUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/oxsts.lang/src/main/java/hu/bme/mit/semantifyr/oxsts/lang/utils/OxstsUtils.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/SemantifyrSetup.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/OxstsSemanticsStandaloneSetup.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/expression/MetaConstantExpressionEvaluator.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/expression/MetaConstantExpressionEvaluator.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/expression/MetaStaticExpressionEvaluator.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/expression/MetaStaticExpressionEvaluator.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/expression/RedefinitionAwareReferenceResolver.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/expression/RedefinitionAwareReferenceResolver.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/expression/StaticExpressionEvaluator.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/expression/StaticExpressionEvaluator.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/optimization/ConstantFalseAssumptionPropagatorOptimizer.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/optimization/ConstantFalseAssumptionPropagatorOptimizer.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/optimization/InlinedOxstsOperationOptimizer.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/optimization/InlinedOxstsOperationOptimizer.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/optimization/OperationFlattenerOptimizer.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/optimization/OperationFlattenerOptimizer.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/optimization/RedundantOperationRemoverOptimizer.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/optimization/RedundantOperationRemoverOptimizer.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/optimization/XstsExpressionOptimizer.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/optimization/XstsExpressionOptimizer.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/InlinedOxstsModelManager.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/OxstsToXstsTransformer.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/ProgressContext.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/ProgressContext.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/injection/scope/CompilationScopeContext.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/injection/scope/CompilationScopeContext.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/inliner/ExpressionCallInliner.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/inliner/ExpressionCallInliner.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/inliner/ExpressionRewriter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/inliner/ExpressionRewriter.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/inliner/OperationCallInliner.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/inliner/OperationCallInliner.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/inliner/OxstsInliner.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/instantiation/InstanceManager.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/instantiation/InstanceManager.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/instantiation/OxstsClassInstantiator.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/instantiation/OxstsClassInstantiator.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/instantiation/OxstsInflator.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/instantiation/OxstsInflator.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/transformation/serializer/ArtifactSaver.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/utils/ExpressionUtils.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/utils/IndentationAwareStringWriter.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/utils/OxstsUtils.kt" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantics/src/main/kotlin/utils/OxstsUtils.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr-vscode/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/subprojects/semantifyr-vscode/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr-vscode/syntaxes/cex.tmLanguage.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr-vscode/syntaxes/cex.tmLanguage.json.license" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/CompositeInline/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/CompositeInline/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/Feature/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/Feature/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/FeatureTyping/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/FeatureTyping/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/InlineIf/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/InlineIf/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/PetriNet/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/PetriNet/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/SimpleTarget/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/SimpleTarget/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/StaticRecursion/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/StaticRecursion/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/TransitionInlining/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/TransitionInlining/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/Type/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Example/Type/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Gamma/Crossroads/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Gamma/Crossroads/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Gamma/SimpleMission/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Gamma/SimpleMission/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Gamma/Spacecraft/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Gamma/Spacecraft/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/GammaSemanticLibrary/Actions.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/GammaSemanticLibrary/BottomUpStatecharts.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/GammaSemanticLibrary/Components.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/GammaSemanticLibrary/Events.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/GammaSemanticLibrary/Statecharts.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/GammaSemanticLibrary/Triggers.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Feature/FeatureRedefinition/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Feature/FeatureRedefinition/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Feature/FeatureSubseting/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Feature/FeatureSubseting/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Feature/ReferenceSubseting/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Feature/ReferenceSubseting/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/FeatureTyping/MultipleVariables/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/FeatureTyping/MultipleVariables/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/FeatureTyping/MultipleVariablesDifferentFeature/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/FeatureTyping/MultipleVariablesDifferentFeature/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/FeatureTyping/SingleVariable/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/FeatureTyping/SingleVariable/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/FeatureTyping/VariableWithNothing/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/FeatureTyping/VariableWithNothing/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/FeatureTyping/VariableWithNothingExpression/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/FeatureTyping/VariableWithNothingExpression/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Import/A.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Import/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Import/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Inheritance/BaseTypeFeature/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Inheritance/BaseTypeFeature/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Inheritance/ChildTypeFeature/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Inheritance/ChildTypeFeature/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Inheritance/MultipleOverrides/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Inheritance/MultipleOverrides/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Inheritance/MultipleTypes/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Inheritance/MultipleTypes/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Inheritance/NonVirtualTransformationIsNotOverridden/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Inheritance/NonVirtualTransformationIsNotOverridden/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Inheritance/VirtualTransformationIsOverridden/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Inheritance/VirtualTransformationIsOverridden/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/Arguments/Boolean/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/Arguments/Boolean/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/Arguments/Integer/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/Arguments/Integer/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineCallOfMultipleTransitions/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineCallOfMultipleTransitions/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineCallWithNoInstance/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineCallWithNoInstance/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineCallWithParameters/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineCallWithParameters/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineChoiceWithNoInstances/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineChoiceWithNoInstances/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineCompositeChoice/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineCompositeChoice/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineCompositeSequence/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineCompositeSequence/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineFunctor/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineFunctor/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineIfFalse/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineIfFalse/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineIfTrue/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineIfTrue/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineSeqWithNoInstances/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineSeqWithNoInstances/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineStaticRecursion/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/InlineStaticRecursion/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/MultipleInlineCalls/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/MultipleInlineCalls/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/SingleInlineCall/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/SingleInlineCall/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/StaticInline/MultiHierarchical/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/StaticInline/MultiHierarchical/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/StaticInline/Simple/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/InlineTransition/StaticInline/Simple/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/FlatTargetWithMultipleInstantiations/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/FlatTargetWithMultipleInstantiations/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/FlatTargetWithSingleInstantiation/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/FlatTargetWithSingleInstantiation/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/ManyLayerCompositeInstantiation/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/ManyLayerCompositeInstantiation/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/ManyLayerCompositeReferenceBinding/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/ManyLayerCompositeReferenceBinding/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/MultipleInstancesInOneReference/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/MultipleInstancesInOneReference/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/ReferenceBinding/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/ReferenceBinding/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/ReferenceBindingToUpper/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/ReferenceBindingToUpper/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/TwoLayerCompositeInstantiation/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/TwoLayerCompositeInstantiation/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/TwoLayerCompositeReferenceBinding/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Instance/TwoLayerCompositeReferenceBinding/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Pattern/Simple/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Pattern/Simple/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Property/ArithmeticProperty/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Property/ArithmeticProperty/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Property/BooleanProperty/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Property/BooleanProperty/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Property/IntegerProperty/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Target/BooleanVariable/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Target/BooleanVariable/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Target/EnumVariable/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Target/EnumVariable/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Target/IntegerVariable/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Target/IntegerVariable/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Transition/AssignmentOperation/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Transition/AssignmentOperation/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Transition/Assumption/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Transition/Assumption/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Transition/Choice/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Transition/Choice/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Transition/ChoiceElse/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Transition/ChoiceElse/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Transition/HavocOperation/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Transition/HavocOperation/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Transition/If/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Transition/If/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Transition/Sequence/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Transition/Sequence/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Variable/Initializer/Boolean/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Variable/Initializer/Boolean/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Variable/Initializer/Integer/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/Simple/Variable/Initializer/Integer/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/SysMLv2/Action/Decision/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/SysMLv2/Action/Decision/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/SysMLv2/Action/Fork/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/SysMLv2/Action/Fork/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/SysMLv2/Action/Simple/expected.xsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/TestModels/Automated/SysMLv2/Action/Simple/model.oxsts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/src/main/kotlin/theta/CexReader.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/src/main/kotlin/theta/WitnessCreator.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/src/test/kotlin/GammaCompilationTests.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/src/test/kotlin/GammaVerificationTests.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/src/test/kotlin/RegressionCompilationTests.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/src/testFixtures/kotlin/CompilationTest.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/subprojects/semantifyr/src/testFixtures/kotlin/VerificationTest.kt" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <task path="$PROJECT_DIR$">
+          <activation />
+        </task>
+        <task path="$PROJECT_DIR$/subprojects/frontends/gamma/gamma-cli">
+          <activation />
+        </task>
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="semantifyr" type="f1a62948:ProjectNode" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="semantifyr" type="f1a62948:ProjectNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="semantifyr" type="f1a62948:ProjectNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+                <item name="build" type="c8890929:TasksNode$1" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="semantifyr" type="f1a62948:ProjectNode" />
+                <item name="gamma-cli" type="2d1252cf:ModuleNode" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Kotlin Class" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;mestergy&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/mestergy/semantifyr.git&quot;,
+    &quot;accountId&quot;: &quot;6f6f913d-8dca-49b4-ac02-b978c1edf06b&quot;
+  }
+}</component>
+  <component name="KubernetesApiPersistence"><![CDATA[{}]]></component>
+  <component name="KubernetesApiProvider"><![CDATA[{
+  "isMigrated": true
+}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
+  <component name="ProjectId" id="33rpqj33RaeQfslzufM3qvF45SY" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.Download Sources.executor": "Run",
+    "Gradle.Semantifyr [assemble].executor": "Run",
+    "Gradle.Semantifyr [build].executor": "Run",
+    "Gradle.Semantifyr [clean].executor": "Run",
+    "Gradle.Semantifyr [init].executor": "Run",
+    "Gradle.Semantifyr [run].executor": "Run",
+    "Gradle.Semantifyr:subprojects:oxsts.lang.ide [:oxsts.lang.ide:hu.bme.mit.semantifyr.oxsts.lang.ide.OxstsIdeSetup.main()].executor": "Run",
+    "Gradle.SimpleTests.Should compile with no_par library.executor": "Run",
+    "Gradle.SimpleTests.Should compile with normal library.executor": "Run",
+    "Gradle.SimpleTests.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "backup-work",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.language.Kotlin",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager" selected="Gradle.Semantifyr [assemble]">
+    <configuration name="Semantifyr [assemble]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="assemble" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="Semantifyr [build]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="build" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="Semantifyr [clean]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="clean" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="SimpleTests" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":gamma-cli:test" />
+            <option value="--tests" />
+            <option value="&quot;hu.bme.mit.semantifyr.frontends.gamma.frontend.SimpleTests&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="SimpleTests.Should compile with no_par library" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":gamma-cli:test" />
+            <option value="--tests" />
+            <option value="&quot;hu.bme.mit.semantifyr.frontends.gamma.frontend.SimpleTests.Should compile with no_par library&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="JetRunConfigurationType">
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Gradle.Semantifyr [assemble]" />
+        <item itemvalue="Gradle.Semantifyr [build]" />
+        <item itemvalue="Gradle.Semantifyr [clean]" />
+        <item itemvalue="Gradle.SimpleTests" />
+        <item itemvalue="Gradle.SimpleTests.Should compile with no_par library" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-a94e463ab2e7-intellij.indexing.shared.core-IU-243.26053.27" />
+        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-IU-243.26053.27" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="d09b41c4-e104-4c82-8554-860d1c19e2ef" name="Changes" comment="" />
+      <created>1760085237458</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1760085237458</updated>
+      <workItem from="1760085238791" duration="8819000" />
+      <workItem from="1760567529570" duration="862000" />
+      <workItem from="1760570271957" duration="4220000" />
+      <workItem from="1760574555070" duration="2739000" />
+      <workItem from="1760596451179" duration="8423000" />
+      <workItem from="1761090065855" duration="2009000" />
+      <workItem from="1761754760237" duration="22066000" />
+      <workItem from="1762471881216" duration="2712000" />
+      <workItem from="1762477972755" duration="11986000" />
+      <workItem from="1763656425361" duration="1236000" />
+      <workItem from="1763658112140" duration="5992000" />
+      <workItem from="1763673211362" duration="3808000" />
+      <workItem from="1764278669271" duration="10599000" />
+      <workItem from="1764794913319" duration="9433000" />
+      <workItem from="1764954348696" duration="1533000" />
+      <workItem from="1765416358707" duration="10900000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="RECENT_FILTERS">
+      <map>
+        <entry key="Branch">
+          <value>
+            <list>
+              <RecentGroup>
+                <option name="FILTER_VALUES">
+                  <option value="HEAD" />
+                </option>
+              </RecentGroup>
+            </list>
+          </value>
+        </entry>
+      </map>
+    </option>
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="backup-stash-0" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint type="java-exception">
+          <properties class="java.lang.NullPointerException" package="java.lang" />
+          <option name="timeStamp" value="10" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>

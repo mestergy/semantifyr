@@ -263,7 +263,6 @@ public class OxstsFormatter extends AbstractJavaFormatter {
         formatCallLike(choiceOperation, document);
 
         choiceOperation.getBranches().forEach(document::format);
-        document.format(choiceOperation.getElse());
     }
 
     protected void format(IfOperation ifOperation, IFormattableDocument document) {
@@ -327,6 +326,7 @@ public class OxstsFormatter extends AbstractJavaFormatter {
 //        document.format(inlineFor.getLoopVariable());
         document.format(inlineFor.getRangeExpression());
         document.format(inlineFor.getBody());
+        document.format(inlineFor.getElse());
     }
 
     protected void format(InlineChoiceFor inlineFor, IFormattableDocument document) {

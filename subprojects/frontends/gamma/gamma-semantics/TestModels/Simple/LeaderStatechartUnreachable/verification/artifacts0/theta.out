@@ -1,0 +1,7 @@
+Iteration 1
+| Checking abstraction...
+|  |  (Re)initializing ARG...done
+|  |  Building ARG...done
+| Checking abstraction done, result: (AbstractorResult Safe)
+(SafetyResult Safe)
+(SafetyResult Safe)

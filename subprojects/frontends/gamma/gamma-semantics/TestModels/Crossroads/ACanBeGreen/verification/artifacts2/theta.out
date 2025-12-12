@@ -1,0 +1,42 @@
+Iteration 1
+| Checking abstraction...
+|  |  (Re)initializing ARG...done
+|  |  Building ARG...done
+| Checking abstraction done, result: (AbstractorResult Unsafe)
+| Refining abstraction...
+|  |  Checking trace...done, result: (ExprTraceStatus Infeasible)
+|  |  Pruning from index 0...done
+Refining abstraction done, result: (RefinerResult Spurious)
+! Precision DID change in this iteration
+Iteration 2
+| Checking abstraction...
+|  |  (Re)initializing ARG...done
+|  |  Building ARG...done
+| Checking abstraction done, result: (AbstractorResult Unsafe)
+| Refining abstraction...
+|  |  Checking trace...done, result: (ExprTraceStatus Infeasible)
+|  |  Pruning from index 1...done
+Refining abstraction done, result: (RefinerResult Spurious)
+! Precision DID change in this iteration
+Iteration 3
+| Checking abstraction...
+|  |  Building ARG...done
+| Checking abstraction done, result: (AbstractorResult Unsafe)
+| Refining abstraction...
+|  |  Checking trace...done, result: (ExprTraceStatus Infeasible)
+|  |  Pruning from index 0...done
+Refining abstraction done, result: (RefinerResult Spurious)
+! Precision DID change in this iteration
+Iteration 4
+| Checking abstraction...
+|  |  (Re)initializing ARG...done
+|  |  Building ARG...done
+| Checking abstraction done, result: (AbstractorResult Unsafe)
+| Refining abstraction...
+|  |  Checking trace...done, result: (ExprTraceStatus Infeasible)
+|  |  Pruning from index 0...done
+Refining abstraction done, result: (RefinerResult Spurious)
+! Precision DID change in this iteration
+Iteration 5
+| Checking abstraction...
+|  |  (Re)initializing ARG...done

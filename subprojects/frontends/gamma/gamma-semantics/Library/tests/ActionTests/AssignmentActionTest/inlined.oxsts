@@ -1,0 +1,20 @@
+inlined oxsts of semantifyr::gamma::tests::action::AssignmentActionTest
+
+var '$$root$$executed' := false
+var '$$root$$mockVariable$$isSet' := false
+var '$$root$$mockVariable$$value': int := 0
+var '$$root$$mockExpression$$value': int
+
+init {
+}
+
+tran {
+	assume ('$$root$$executed' == false)
+	'$$root$$mockVariable$$isSet' := true
+	'$$root$$mockVariable$$value' := '$$root$$mockExpression$$value'
+	'$$root$$executed' := true
+}
+
+prop {
+	'$$root$$executed' == false || ( '$$root$$mockVariable$$isSet' == true && '$$root$$mockVariable$$value' == '$$root$$mockExpression$$value' )
+}

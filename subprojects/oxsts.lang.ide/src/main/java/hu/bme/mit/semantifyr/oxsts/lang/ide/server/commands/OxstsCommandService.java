@@ -27,6 +27,12 @@ public class OxstsCommandService implements IExecutableCommandService {
     @Inject
     private CompileInlinedOxstsCommandHandler compileInlinedOxstsCommandHandler;
 
+    @Inject
+    private DiscoverVerificationCasesCommandHandler discoverVerificationCasesCommandHandler;
+
+    @Inject
+    private NavigateToRedefinedCommandHandler navigateToRedefinedCommandHandler;
+
     private List<CommandHandler> commandHandlers;
 
     protected List<CommandHandler> getCommandHandlers() {
@@ -34,7 +40,9 @@ public class OxstsCommandService implements IExecutableCommandService {
             commandHandlers = List.of(
                     inlineOxstsCommandHandler,
                     compileInlinedOxstsCommandHandler,
-                    verifyOxstsCommandHandler
+                    verifyOxstsCommandHandler,
+                    discoverVerificationCasesCommandHandler,
+                    navigateToRedefinedCommandHandler
             );
         }
         return commandHandlers;

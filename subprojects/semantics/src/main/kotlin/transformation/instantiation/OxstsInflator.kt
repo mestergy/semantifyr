@@ -9,7 +9,6 @@ package hu.bme.mit.semantifyr.semantics.transformation.instantiation
 import com.google.inject.Inject
 import hu.bme.mit.semantifyr.oxsts.lang.library.builtin.BuiltinSymbolResolver
 import hu.bme.mit.semantifyr.oxsts.lang.semantics.MultiplicityRangeEvaluator
-import hu.bme.mit.semantifyr.oxsts.lang.semantics.typesystem.ExpressionTypeEvaluatorProvider
 import hu.bme.mit.semantifyr.oxsts.model.oxsts.ElementReference
 import hu.bme.mit.semantifyr.oxsts.model.oxsts.FeatureDeclaration
 import hu.bme.mit.semantifyr.oxsts.model.oxsts.HavocOperation
@@ -22,6 +21,7 @@ import hu.bme.mit.semantifyr.oxsts.model.oxsts.VariableDeclaration
 import hu.bme.mit.semantifyr.semantics.expression.InstanceReferenceProvider
 import hu.bme.mit.semantifyr.semantics.expression.StaticEvaluationTransformer
 import hu.bme.mit.semantifyr.semantics.expression.StaticExpressionEvaluatorProvider
+import hu.bme.mit.semantifyr.semantics.optimization.InlinedOxstsOperationOptimizer
 import hu.bme.mit.semantifyr.semantics.transformation.constraints.ConstraintChecker
 import hu.bme.mit.semantifyr.semantics.transformation.injection.scope.CompilationScoped
 import hu.bme.mit.semantifyr.semantics.transformation.inliner.ExpressionRewriter
@@ -70,7 +70,7 @@ class OxstsInflator {
     private lateinit var staticEvaluationTransformer: StaticEvaluationTransformer
 
     @Inject
-    private lateinit var expressionTypeEvaluatorProvider: ExpressionTypeEvaluatorProvider
+    private lateinit var inlinedOxstsOperationOptimizer: InlinedOxstsOperationOptimizer
 
     private val variableInstanceDomain = mutableMapOf<VariableDeclaration, Set<Instance>>()
 
@@ -89,6 +89,8 @@ class OxstsInflator {
 
         rewriteStaticExpressions(inlinedOxsts)
 
+        inlinedOxstsOperationOptimizer.optimize(inlinedOxsts)
+
         compilationStateManager.commitModelState()
     }
 
@@ -105,11 +107,6 @@ class OxstsInflator {
             inlinedOxsts.variables += variables
 
             for (variable in variables) {
-                if (variable.type == null) {
-                    val typeEvaluation = expressionTypeEvaluatorProvider.evaluate(variable.expression)
-                    variable.type = typeEvaluation.domain
-                }
-
                 if (variable.type is FeatureDeclaration) {
                     val instances = evaluator.evaluateInstances(OxstsFactory.createElementReference(variable.type))
                     variableInstanceDomain[variable] = instances

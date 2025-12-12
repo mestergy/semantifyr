@@ -6,21 +6,23 @@
 
 package hu.bme.mit.semantifyr.oxsts.lang.scoping;
 
+import com.google.common.collect.Iterables;
 import com.google.inject.Inject;
 import hu.bme.mit.semantifyr.oxsts.lang.naming.NamingUtil;
 import hu.bme.mit.semantifyr.oxsts.lang.resource.ResourceDescriptionProvider;
+import hu.bme.mit.semantifyr.oxsts.lang.scoping.domain.DomainMemberCollectionProvider;
 import hu.bme.mit.semantifyr.oxsts.lang.scoping.selectables.TrimPrefixSelectable;
-import hu.bme.mit.semantifyr.oxsts.lang.semantics.typesystem.domain.DomainMemberCalculator;
 import hu.bme.mit.semantifyr.oxsts.model.oxsts.*;
 import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.EReference;
 import org.eclipse.xtext.naming.IQualifiedNameProvider;
 import org.eclipse.xtext.naming.QualifiedName;
-import org.eclipse.xtext.scoping.IGlobalScopeProvider;
 import org.eclipse.xtext.scoping.IScope;
 import org.eclipse.xtext.scoping.Scopes;
 import org.eclipse.xtext.scoping.impl.AbstractGlobalScopeDelegatingScopeProvider;
 import org.eclipse.xtext.scoping.impl.SelectableBasedScope;
+
+import java.util.List;
 
 public class OxstsLocalScopeProvider extends AbstractGlobalScopeDelegatingScopeProvider {
 
@@ -28,7 +30,7 @@ public class OxstsLocalScopeProvider extends AbstractGlobalScopeDelegatingScopeP
     private IQualifiedNameProvider qualifiedNameProvider;
 
     @Inject
-    private DomainMemberCalculator domainMemberCalculator;
+    private DomainMemberCollectionProvider domainMemberCollectionProvider;
 
     @Inject
     private ResourceDescriptionProvider resourceDescriptionProvider;
@@ -43,8 +45,10 @@ public class OxstsLocalScopeProvider extends AbstractGlobalScopeDelegatingScopeP
             return getInlinedOxstsScope(inlinedOxsts, reference);
         }
 
-        var containerScope = getScope(context.eContainer(), reference);
-        return getLocalScope(containerScope, context, reference);
+        var parent = context.eContainer();
+
+        var containerScope = getScope(parent, reference);
+        return getLocalScope(containerScope, parent, context, reference);
     }
 
     protected IScope getPackageScope(OxstsModelPackage _package, EReference reference) {
@@ -65,12 +69,32 @@ public class OxstsLocalScopeProvider extends AbstractGlobalScopeDelegatingScopeP
             return globalScope;
         }
 
-        var resourceDescription = resourceDescriptionProvider.getResourceDescription(resource);
-        return SelectableBasedScope.createScope(globalScope, resourceDescription, reference.getEReferenceType(), isIgnoreCase(reference));
+        var elements = getInlinedOxstsElements(inlinedOxsts);
+
+        return Scopes.scopeFor(elements, QualifiedName.wrapper(NamingUtil::getName), globalScope);
+    }
+
+    protected Iterable<? extends EObject> getInlinedOxstsElements(InlinedOxsts inlinedOxsts) {
+        if (inlinedOxsts.getRootFeature() != null) {
+            return Iterables.concat(
+                    inlinedOxsts.getVariables(),
+                    List.of(inlinedOxsts.getRootFeature())
+            );
+        } else {
+            return inlinedOxsts.getVariables();
+        }
     }
 
     // caching feels unnecessary here, since most of the calculated instances are simple to create, or are cache anyway
-    protected IScope getLocalScope(IScope containerScope, EObject context, EReference reference) {
+    protected IScope getLocalScope(IScope containerScope, EObject context, EObject child, EReference reference) {
+        if (context instanceof InlinedOxsts) {
+            return containerScope;
+        }
+
+        if (context instanceof OxstsModelPackage) {
+            return containerScope;
+        }
+
         if (
             reference == OxstsPackage.Literals.CLASS_DECLARATION__SUPER_TYPES
             || reference == OxstsPackage.Literals.FEATURE_DECLARATION__TYPE
@@ -78,8 +102,13 @@ public class OxstsLocalScopeProvider extends AbstractGlobalScopeDelegatingScopeP
             return containerScope;
         }
 
+        if (context instanceof SequenceOperation operation) {
+            var index = operation.getSteps().indexOf(child);
+            return Scopes.scopeFor(operation.eContents().subList(0, index), containerScope);
+        }
+
         if (context instanceof DomainDeclaration declaration) {
-            var memberCollection = domainMemberCalculator.getMemberCollection(declaration).getMembers();
+            var memberCollection = domainMemberCollectionProvider.getMemberCollection(declaration).getMemberSelectable();
             return SelectableBasedScope.createScope(containerScope, memberCollection, reference.getEReferenceType(), isIgnoreCase(reference));
         }
 
