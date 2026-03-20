@@ -1,0 +1,46 @@
+//import semantifyr::verification
+import semantifyr::gamma::expressions
+import semantifyr::gamma::variables
+import semantifyr::gamma::statecharts
+import semantifyr::gamma::components
+import semantifyr::gamma::triggers
+import semantifyr::gamma::actions
+import semantifyr::gamma::events
+import semantifyr::gamma::verification
+
+/*
+class BasicStatechart : Statechart {
+    contains fire: Event subsets inputEvents
+    contains stop: Event subsets inputEvents
+    contains start: Event subsets outputEvents
+    contains Main: Region subsets regions {
+        contains Idle: State subsets states {
+        }
+        contains Operational: State subsets states {
+        }
+        contains Stopped: State subsets states {
+        }
+        contains Unreachable: State subsets states {
+        }
+        contains transition1: EntryTransition subsets entryTransitions {
+            redefine refers to: State = Idle
+        }
+        contains transition2: Transition subsets transitions {
+            redefine refers from: State = Idle
+            redefine refers to: State = Operational
+            redefine contains trigger: EventTrigger {
+                redefine refers event: Event = fire
+            }
+            contains action1: RaiseEventAction subsets actions {
+                redefine refers event: Event = start
+            }
+        }
+        contains transition3: Transition subsets transitions {
+            redefine refers from: State = Operational
+            redefine refers to: State = Stopped
+            redefine contains trigger: EventTrigger {
+                redefine refers event: Event = stop
+            }
+        }
+    }
+} */

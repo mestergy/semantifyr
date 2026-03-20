@@ -15,10 +15,15 @@ import hu.bme.mit.semantifyr.oxsts.model.oxsts.FeatureKind
 import hu.bme.mit.semantifyr.oxsts.model.oxsts.InlinedOxsts
 import hu.bme.mit.semantifyr.oxsts.model.oxsts.Instance
 import hu.bme.mit.semantifyr.semantics.transformation.injection.scope.CompilationScoped
+import hu.bme.mit.semantifyr.semantics.transformation.metrics.StaticMetricCalculator
+import hu.bme.mit.semantifyr.semantics.transformation.metrics.StaticMetrics
 import java.util.*
 
 @CompilationScoped
 class OxstsClassInstantiator {
+
+    @Inject
+    private lateinit var staticMetricCalculator: StaticMetricCalculator
 
     @Inject
     private lateinit var domainMemberCollectionProvider: DomainMemberCollectionProvider
@@ -31,6 +36,8 @@ class OxstsClassInstantiator {
 
     fun instantiateModel(inlinedOxsts: InlinedOxsts) {
         instantiateTree(inlinedOxsts)
+
+        staticMetricCalculator.addInstanceTree(inlinedOxsts.rootInstance)
     }
 
     private fun instantiateTree(inlinedOxsts: InlinedOxsts) {

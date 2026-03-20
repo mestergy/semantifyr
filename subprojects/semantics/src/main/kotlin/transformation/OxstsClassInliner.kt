@@ -12,10 +12,19 @@ import hu.bme.mit.semantifyr.oxsts.model.oxsts.InlinedOxsts
 import hu.bme.mit.semantifyr.semantics.transformation.injection.scope.CompilationScoped
 import hu.bme.mit.semantifyr.semantics.transformation.inliner.OxstsCallInliner
 import hu.bme.mit.semantifyr.semantics.transformation.instantiation.OxstsInflator
+import hu.bme.mit.semantifyr.semantics.transformation.metrics.MetricCalculator
+import hu.bme.mit.semantifyr.semantics.transformation.metrics.StaticMetricCalculator
+import hu.bme.mit.semantifyr.semantics.transformation.metrics.StaticMetrics
 import hu.bme.mit.semantifyr.semantics.transformation.serializer.CompilationStateManager
 
 @CompilationScoped
 class OxstsClassInliner {
+
+    @Inject
+    private lateinit var metricCalculator: MetricCalculator
+
+    @Inject
+    private lateinit var staticMetricCalculator: StaticMetricCalculator
 
     @Inject
     private lateinit var inlinedOxstsModelCreator: InlinedOxstsModelCreator
@@ -34,6 +43,8 @@ class OxstsClassInliner {
 
         oxstsInliningManager.initialize(inlinedOxsts, progressContext)
 
+        metricCalculator.initialize(inlinedOxsts)
+
         oxstsInflator.inflateInstanceModel(inlinedOxsts)
 
         oxstsInliningManager.commitInflated()
@@ -47,6 +58,8 @@ class OxstsClassInliner {
         oxstsInliningManager.commitDeflated()
 
         oxstsInliningManager.finalize(inlinedOxsts)
+
+        staticMetricCalculator.saveMetrics()
 
         return inlinedOxsts
     }

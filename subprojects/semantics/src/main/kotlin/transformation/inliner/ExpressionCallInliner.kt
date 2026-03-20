@@ -38,6 +38,9 @@ import hu.bme.mit.semantifyr.semantics.expression.MetaStaticExpressionEvaluatorP
 import hu.bme.mit.semantifyr.semantics.expression.StaticExpressionEvaluationTransformer
 import hu.bme.mit.semantifyr.semantics.expression.StaticExpressionEvaluatorProvider
 import hu.bme.mit.semantifyr.semantics.expression.evaluateTyped
+import hu.bme.mit.semantifyr.semantics.transformation.metrics.StaticMetricCalculator
+import hu.bme.mit.semantifyr.semantics.transformation.metrics.StaticMetrics
+import hu.bme.mit.semantifyr.semantics.transformation.metrics.MetricCalculator
 import hu.bme.mit.semantifyr.semantics.transformation.serializer.CompilationStateManager
 import hu.bme.mit.semantifyr.semantics.utils.OxstsFactory
 import hu.bme.mit.semantifyr.semantics.utils.copy
@@ -47,6 +50,9 @@ import java.util.*
 class ExpressionCallInliner @AssistedInject constructor(
     @param:Assisted val instance: Instance
 ) : ExpressionVisitor<Unit>() {
+
+    @Inject
+    private lateinit var staticMetricCalculator: StaticMetricCalculator
 
     @Inject
     private lateinit var staticExpressionEvaluatorProvider: StaticExpressionEvaluatorProvider
@@ -155,7 +161,7 @@ class ExpressionCallInliner @AssistedInject constructor(
         EcoreUtil2.replace(expression, inlined)
         processorQueue.addFirst(inlined)
 
-        compilationStateManager.commitModelState()
+//        compilationStateManager.commitModelState()
     }
 
     override fun visit(expression: IndexingSuffixExpression) {
@@ -200,6 +206,9 @@ class ExpressionCallInliner @AssistedInject constructor(
 
         expressionRewriter.rewriteExpressionsToContext(expressionHolder.expression, actualContainerInstanceReference)
         expressionRewriter.rewriteExpressionsToCall(expressionHolder.expression, property, callSuffixExpression)
+
+        staticMetricCalculator.addInlinedProperty(property)
+        //staticMetricCalculator.add
 
         return expressionHolder.expression
     }

@@ -1,0 +1,72 @@
+package semantifyr::gamma::tests::port
+
+import semantifyr::gamma::variables
+import semantifyr::verification
+import semantifyr::gamma::ports
+import semantifyr::gamma::events
+
+class MockInterface : Interface {
+    contains ping1: Event subsets outputEvents
+    contains ping2: Event subsets outputEvents
+}
+
+/*
+class MockPort : Port {
+    redefine contains interface: MockInterface
+
+    features ping1: Event subsets outputEvents
+    features ping2: Event subsets outputEvents
+} */
+
+
+@VerificationCase(VerificationResult::SAFE)
+class RequiredPortTest {
+    contains mockEvents: Event[2]
+    contains mockInputEvent: Event
+    contains mockOutputEvent: Event
+
+    /*contains requiredPort: RequiredPort {
+        redefine contains mockInterface: MockInterface
+      //  redefine refers mockInputEvent: Event[2] = interface.inputEvents
+        refers mockOutputEvent
+    } */
+
+    contains port: Port {
+        redefine contains interface: MockInterface
+        redefine features inputEvents: Event[2] = [interface.ping1, interface.ping2]
+    }
+
+    var executed := false
+
+    redefine tran {
+        assume (executed == false)
+        inline port.setInputEvent(port.interface.ping1)
+        executed := true
+    }
+
+    prop {
+        return executed == false || port.hasInputEvent(port.interface.ping1)
+    }
+}
+
+/*
+@VerificationCase(VerificationResult::SAFE)
+class HasOutputEventTest {
+    
+    contains port: Port {
+        redefine contains interface: MockInterface
+        redefine features outputEvents: Event[2] = [interface.ping1, interface.ping2]
+    }
+
+    var executed := false
+
+    redefine tran {
+        assume (executed == false)
+        inline port.setOutputEvent(port.interface.ping1)
+        executed := true
+    }
+
+    prop {
+        return executed == false || port.hasOutput(port.interface.ping1)
+    }
+}*/

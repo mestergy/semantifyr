@@ -36,6 +36,7 @@ import hu.bme.mit.semantifyr.semantics.expression.MetaStaticExpressionEvaluatorP
 import hu.bme.mit.semantifyr.semantics.expression.RedefinitionAwareReferenceResolver
 import hu.bme.mit.semantifyr.semantics.expression.StaticExpressionEvaluatorProvider
 import hu.bme.mit.semantifyr.semantics.expression.evaluateTyped
+import hu.bme.mit.semantifyr.semantics.transformation.metrics.StaticMetricCalculator
 import hu.bme.mit.semantifyr.semantics.optimization.ConstantFalseAssumptionPropagatorOptimizer
 import hu.bme.mit.semantifyr.semantics.optimization.OperationFlattenerOptimizer
 import hu.bme.mit.semantifyr.semantics.optimization.RedundantOperationRemoverOptimizer
@@ -63,6 +64,9 @@ class OperationCallInliner @AssistedInject @Inject constructor(
 
     @Inject
     private lateinit var constantFalseAssumptionPropagatorOptimizer: ConstantFalseAssumptionPropagatorOptimizer
+
+    @Inject
+    private lateinit var staticMetricCalculator: StaticMetricCalculator
 
     @Inject
     private lateinit var expressionOptimizer: ExpressionOptimizer
@@ -287,6 +291,8 @@ class OperationCallInliner @AssistedInject @Inject constructor(
         } else {
             null
         }
+
+        staticMetricCalculator.addInlinedTransition(actualTransition)
 
         if (inlined.branches.size == 1) {
             val singleBranch = inlined.branches.single()

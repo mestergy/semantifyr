@@ -10,6 +10,9 @@ import com.google.inject.Inject
 import hu.bme.mit.semantifyr.oxsts.model.oxsts.InlinedOxsts
 import hu.bme.mit.semantifyr.semantics.transformation.ProgressContext
 import hu.bme.mit.semantifyr.semantics.transformation.injection.scope.CompilationScoped
+import hu.bme.mit.semantifyr.semantics.transformation.metrics.StaticMetrics
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonBuilder
 import org.eclipse.xtext.resource.SaveOptions
 import org.eclipse.xtext.serializer.ISerializer
 import java.io.File
@@ -18,6 +21,8 @@ import java.io.File
 class CompilationStateManager {
 
     private lateinit var basePath: File
+    private lateinit var stepsPath: File
+    private lateinit var metricsPath: File
 
     private lateinit var inlinedOxsts: InlinedOxsts
     private lateinit var progressContext: ProgressContext
@@ -32,7 +37,9 @@ class CompilationStateManager {
     fun initialize(inlinedOxsts: InlinedOxsts, progressContext: ProgressContext) {
         this.inlinedOxsts = inlinedOxsts
         this.progressContext = progressContext
-        basePath = File(inlinedOxsts.eResource().uri.toFileString().replace(".oxsts", "${File.separator}steps"))
+        basePath = File(inlinedOxsts.eResource().uri.toFileString().replace(".oxsts", ""))
+        stepsPath = basePath.resolve("steps")
+        metricsPath = basePath.resolve("metrics")
         basePath.deleteRecursively()
 
         commitModelState()
@@ -73,6 +80,22 @@ class CompilationStateManager {
     fun serializeInto(modelFile: File) {
         modelFile.parentFile.mkdirs()
         serializer.serialize(inlinedOxsts, modelFile.bufferedWriter(), SaveOptions.defaultOptions())
+    }
+
+    fun saveStaticMetrics(staticMetrics: StaticMetrics) {
+        val json = Json { prettyPrint = true }
+        val string = json.encodeToString(staticMetrics)
+        val testCaseName = metricsPath.parentFile.parentFile.name
+        val staticMetricsFile = metricsPath.resolve("staticMetrics.json")
+        staticMetricsFile.parentFile.mkdirs()
+        staticMetricsFile.writeText(string)
+
+        /* print(metricsPath.path)
+       val targetDir = File("E:\\BME\\MSc\\3_felev\\Semantifyr_tesztek", parentFolderName)
+       targetDir.mkdirs()
+       val staticMetricsFile = File(targetDir, "${testCaseName}_staticMetrics.json")
+       staticMetricsFile.parentFile.mkdirs()
+       staticMetricsFile.writeText(string) */
     }
 
 }

@@ -6,8 +6,8 @@
 
 plugins {
     id("hu.bme.mit.semantifyr.gradle.conventions.jvm")
-    kotlin("jvm")
-    kotlin("plugin.serialization")
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 tasks.withType(Test::class.java) {
@@ -40,6 +40,7 @@ dependencies {
 //    runtimeOnly(libs.viatra.query.runtime)
 //    runtimeOnly(libs.viatra.transformation.runtime)
 
+    implementation(libs.kotlinx.serialization.json)
     testFixturesApi(libs.slf4j.api)
     testFixturesApi(project(":oxsts.lang"))
     testFixturesApi(testFixtures(project(":oxsts.lang")))

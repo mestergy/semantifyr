@@ -3,5 +3,6 @@
 **/*.cex
 **/theta.err
 **/theta.out
+**/metrics/**
 **/trace.json
 **/mapping.json

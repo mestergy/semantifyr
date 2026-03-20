@@ -1,0 +1,69 @@
+package semantifyr::gamma::tests::action
+
+import semantifyr::gamma::actions
+import semantifyr::gamma::variables
+import semantifyr::gamma::expressions
+import semantifyr::verification
+
+class MockVariable : Variable {
+    var isSet := false
+    var value: int := 0
+
+    redefine prop evaluate(): any {
+        return value
+    }
+
+    redefine tran set(value: int) {
+        isSet := true
+        self.value := value
+    }
+}
+
+class MockExpression : Expression {
+    var value: int
+
+    redefine prop evaluate(): any {
+        return value
+    }
+}
+
+@VerificationCase(VerificationResult::SAFE)
+class AssignmentActionTest {
+    contains mockVariable: MockVariable
+    contains mockExpression: MockExpression
+    var executed := false
+
+    contains assignmentAction: AssignmentAction {
+        redefine refers variable: Variable = mockVariable
+        redefine refers expression: Expression = mockExpression
+    }
+
+    redefine init {
+        inline mockVariable.init()
+        inline mockExpression.init()
+    }
+
+    redefine tran {
+        assume (executed == false)
+        inline assignmentAction.main()
+        executed := true
+    }
+
+    prop {
+        return executed == false || (mockVariable.isSet == true && mockVariable.value == mockExpression.value)
+    }
+}
+
+class ConstantZeroAssignmentAction : AssignmentAction {
+    redefine tran {
+        inline variable.set(0)
+    }
+}
+
+@VerificationCase(VerificationResult::UNSAFE)
+class 'Assignment Action Test should detect constant zero assignment' : AssignmentActionTest {
+    redefine contains assignmentAction: ConstantZeroAssignmentAction {
+        redefine refers variable: Variable = mockVariable
+        redefine refers expression: Expression = mockExpression
+    }
+}
